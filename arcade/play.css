@@ -1,0 +1,592 @@
+/* The chopsticks pivot just outside the banner. */
+.hero .roll-rig {
+  width: auto;
+  aspect-ratio: 3 / 2;
+  max-width: 55%;
+  display: grid;
+  place-items: center;
+  transform-origin: 109% 33%;
+  pointer-events: none;
+}
+.roll-arm {
+  position: relative;
+  width: 100%;
+  transform-origin: 109% 33%;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.roll-picture,
+.soy-drop {
+  display: block;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+.roll-picture {
+  clip-path: inset(0 0 9.5% 0);
+}
+.soy-drop {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(91% 59% 0 35%);
+}
+.roll-play {
+  position: absolute;
+  right: 4%;
+  bottom: 10%;
+  background: #dcf68c;
+  box-shadow: 0 4px var(--ink);
+  border: 2px solid;
+  border-radius: 100px;
+  padding: 0 1.24em 0 1em;
+  gap: 0.5em;
+  height: clamp(44px, 4vw, 60px);
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transform: rotate(-7deg);
+  -webkit-tap-highlight-color: transparent;
+}
+.roll-play svg {
+  width: 1.9em;
+  height: 1.55em;
+}
+.roll-play:focus-visible {
+  outline-offset: 6px;
+}
+@media (hover: hover) {
+  .roll-play:hover,
+  .hero:has(.roll-arm:hover) .roll-play {
+    background: #e9ffad;
+    transform: rotate(2deg) translateY(-4px);
+    box-shadow: 0 7px var(--ink);
+  }
+}
+.roll-play:active {
+  transform: translateY(3px) rotate(-4deg);
+  box-shadow: 0 1px var(--ink);
+}
+@media (max-width: 760px) {
+  .hero .roll-rig {
+    max-width: none;
+  }
+  .roll-play {
+    left: 6.5%;
+    right: auto;
+    bottom: 6%;
+    font-size: clamp(14px, 3.8vw, 18px);
+    height: clamp(40px, 10.6vw, 50px);
+    padding: 0 1em 0 0.76em;
+    box-shadow: 0 3px var(--ink);
+  }
+}
+@media (max-width: 365px) {
+  .hero .roll-rig {
+    right: -11%;
+    bottom: 3.4%;
+  }
+  .roll-play {
+    left: 5%;
+    bottom: 5%;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .roll-rig {
+    animation: lift-sushi 4.2s ease-in-out infinite;
+  }
+  .hero .roll-arm {
+    transform: translateX(var(--reach, 0%)) rotate(var(--tilt, 0deg));
+    transition: transform 0.5s ease-out;
+  }
+  .soy-drop {
+    animation: soy-fall 2.1s infinite both;
+  }
+  .hero .rays {
+    animation: zing 4.2s ease-in-out infinite;
+    transform-origin: 90% 60%;
+    pointer-events: none;
+  }
+  .hero.roll-away :is(.roll-rig, .soy-drop, .rays),
+  body:has(dialog[open]) .hero :is(.roll-rig, .soy-drop, .rays) {
+    animation-play-state: paused;
+  }
+}
+@keyframes lift-sushi {
+  0%,
+  100% {
+    transform: translate(4%, 1.8%) rotate(-0.6deg);
+  }
+  46% {
+    transform: translate(1.2%, -1.7%) rotate(0.8deg);
+  }
+  65% {
+    transform: translate(1.7%, -1.3%) rotate(0.3deg);
+  }
+}
+@keyframes zing {
+  0%,
+  100% {
+    transform: rotate(13deg) scale(0.91);
+  }
+  46% {
+    transform: rotate(21deg) scale(1.09);
+  }
+}
+@keyframes soy-fall {
+  0%,
+  62% {
+    transform: translate(0.4%, -9%);
+    opacity: 0;
+  }
+  63% {
+    opacity: 1;
+    transform: translate(0.4%, -9%);
+    animation-timing-function: cubic-bezier(0.49, 0, 0.85, 0.55);
+  }
+  87%,
+  100% {
+    opacity: 1;
+    transform: translate(-0.25%, 23%);
+  }
+}
+
+/* Rolly hills and a small arcade, scoped to the game dialog. */
+#roll-game {
+  width: min(94vw, 740px, 155dvh);
+  height: min(92dvh, 700px);
+  max-height: 96dvh;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #ffbeaa;
+  box-shadow: 0 12px 62px #23100633;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#roll-game::backdrop {
+  background: #15100db3;
+  backdrop-filter: blur(8px);
+}
+.roll-world {
+  container-type: size;
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffb9aa 0%, #ffdbb6 45%, #fff5cf 86%);
+  overflow: hidden;
+}
+.roll-world::before {
+  content: '';
+  position: absolute;
+  width: max(100%, 85cqh);
+  height: clamp(40cqh, 47cqw, 49cqh);
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(valley.svg) no-repeat center bottom / 100% 100%;
+}
+.roll-clouds,
+.roll-clouds::after {
+  width: clamp(100px, 25cqw, 180px);
+  aspect-ratio: 3.3;
+  position: absolute;
+  background:
+    radial-gradient(ellipse at 29% 99%, #fff8e4 0 23%, transparent 24%),
+    radial-gradient(ellipse at 53% 107%, #fff8e4 0 49%, transparent 50%),
+    radial-gradient(ellipse at 77% 95%, #fff8e4 0 23%, transparent 24%),
+    linear-gradient(#fff8e4, #fff8e4) bottom / 100% 11% no-repeat;
+  opacity: 0.75;
+  left: -7%;
+  top: 25%;
+  border-radius: 0 0 9px 5px;
+}
+.roll-clouds::after {
+  content: '';
+  left: 93cqw;
+  top: 15cqh;
+  transform: scaleX(-1);
+}
+.roll-hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: clamp(11px, 3cqh, 22px);
+  left: clamp(10px, 3cqw, 22px);
+  right: clamp(10px, 3cqw, 22px);
+  gap: clamp(5px, 1.3cqw, 10px);
+  --control: clamp(40px, 7cqw, 46px);
+  pointer-events: none;
+}
+.roll-hud > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: var(--control);
+  background: #fffdf1;
+  border-radius: 70px;
+  font-weight: 600;
+  font-size: clamp(14px, 3.8cqw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+.roll-hud button {
+  width: var(--control);
+  pointer-events: auto;
+}
+.roll-hud button:hover,
+.roll-hud .roll-audio[aria-pressed='true'] {
+  background: #def698;
+}
+.roll-hud svg,
+.roll-panel svg {
+  width: 1.28em;
+  height: 1.28em;
+}
+.roll-hud span {
+  padding: 0 0.9em;
+}
+.roll-hud b {
+  font-weight: 750;
+}
+.roll-hud .roll-score {
+  min-width: 4.7em;
+  font-size: clamp(16px, 4cqw, 21px);
+  padding: 0 0.75em 0 0.45em;
+}
+.roll-score svg {
+  width: 1.7em;
+  height: auto;
+}
+.roll-hud .roll-time {
+  min-width: 5.5em;
+}
+.roll-time svg {
+  width: 1.1em;
+}
+.roll-hud .roll-audio {
+  margin-left: auto;
+}
+.roll-progress {
+  display: none;
+  position: absolute;
+  background: #283d2f;
+  inset: 0 0 auto;
+  height: 6px;
+  transform-origin: left;
+}
+#roll-game[data-state='play'] .roll-progress {
+  display: block;
+}
+.roll-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 14%;
+  height: 52%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#roll-game h2 {
+  font:
+    950 min(11.9cqw, 9.45cqh)/1.1 Display,
+    sans-serif;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  text-shadow: 0 0.077em #fffce9;
+  margin-bottom: 3.4cqh;
+}
+.roll-help {
+  font-size: clamp(14px, min(4.35cqw, 3.5cqh), 22px);
+  font-weight: 620;
+  letter-spacing: -0.037em;
+}
+.roll-values {
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  height: 14cqh;
+  flex: none;
+  font-weight: 720;
+}
+.roll-values span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 800 min(5.5cqw, 3.9cqh)/1 Display;
+  letter-spacing: -0.06em;
+}
+.roll-values span:first-child {
+  transform: rotate(-5deg);
+}
+.roll-values span + span {
+  transform: rotate(5deg);
+}
+.roll-values span svg {
+  width: min(17cqw, 10.5cqh);
+  height: auto;
+  filter: drop-shadow(0 3px #8e440c24);
+}
+#roll-game[data-state='end'] .roll-values {
+  gap: 9px;
+  font-size: clamp(19px, 5cqw, 24px);
+}
+.roll-values strong {
+  font: 850 min(9cqw, 7cqh) Display;
+  letter-spacing: -0.06em;
+}
+.roll-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.roll-start,
+.roll-menu {
+  height: clamp(45px, 9cqh, 60px);
+  font-size: clamp(16px, 3.8cqw, 20px);
+  border-radius: 40px;
+  background: var(--ink);
+  color: #fffdf0;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  padding: 0 1.65em;
+}
+.roll-start svg {
+  color: #dcf68c;
+  width: 1em;
+}
+.roll-menu {
+  background: #fffcef;
+  color: var(--ink);
+  padding: 0 1.22em;
+}
+@media (hover: hover) {
+  .roll-start:hover {
+    background: #2b4333;
+    transform: translateY(-2px);
+  }
+  .roll-menu:hover {
+    background: #def698;
+  }
+}
+.roll-guide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.7cqh;
+  font-size: clamp(13px, min(3.8cqw, 2.7cqh), 16px);
+  letter-spacing: -0.025em;
+  color: #47342c;
+}
+#roll-game[data-state='end'] .roll-guide {
+  display: none;
+}
+.roll-field,
+.falling {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  overflow: hidden;
+}
+.roll-field {
+  touch-action: none;
+}
+.roll-player {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: min(30cqh, 52cqw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.chef {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+.chef-gaze {
+  transition: transform 0.1s;
+}
+.chef-squint,
+.chef-smile,
+.chewing .chef-mouth,
+.chewing .chef-gaze {
+  display: none;
+}
+.chewing :is(.chef-squint, .chef-smile) {
+  display: block;
+}
+.chef-mouth {
+  transform-origin: 100px 139px;
+  transition: transform 0.11s;
+}
+.hungry .chef-mouth {
+  transform: scale(1.34, 1.4);
+}
+#roll-game[data-state='play'] .roll-player {
+  left: 0;
+  width: clamp(70px, min(23cqh, 31cqw), 148px);
+  will-change: transform;
+}
+#roll-game[data-state='play'] .roll-field {
+  cursor: ew-resize;
+}
+.chewing::before,
+.chewing::after {
+  content: '';
+  position: absolute;
+  width: 19%;
+  height: 26%;
+  top: 44%;
+  left: -13%;
+  background: #ffed65;
+  clip-path: polygon(47% 0, 62% 34%, 100% 49%, 64% 60%, 50% 100%, 38% 63%, 0% 50%, 35% 36%);
+}
+.chewing::after {
+  left: 94%;
+  top: 24%;
+}
+.roll-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--maki);
+  will-change: transform;
+}
+.roll-piece svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.roll-piece.gold svg {
+  filter: drop-shadow(0 0 6px #fff584);
+}
+.roll-pop {
+  position: absolute;
+  font: 900 clamp(18px, 5cqw, 27px)/1 Display;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  -webkit-text-stroke: 5px #fffdf0;
+  paint-order: stroke fill;
+  animation: pop-score 0.62s ease-out both;
+}
+@keyframes pop-score {
+  from {
+    transform: translate(-50%, 0) scale(0.8);
+  }
+  38% {
+    transform: translate(-50%, -90%) scale(1.13);
+  }
+  to {
+    transform: translate(-50%, -155%);
+    opacity: 0;
+  }
+}
+@keyframes chew-sushi {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.09, 0.92);
+  }
+}
+@keyframes wait-sushi {
+  to {
+    transform: translateY(6%) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chewing .chef {
+    animation: chew-sushi 0.18s ease-out;
+  }
+  #roll-game:not([data-state='play']) .chef {
+    animation: wait-sushi 1.4s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes pop-score {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+@container (max-width:375px) {
+  .roll-hud {
+    --control: 36px;
+    gap: 5px;
+  }
+  .roll-hud span {
+    padding: 0 0.6em;
+    gap: 3px;
+  }
+  .roll-hud .roll-score {
+    min-width: 4em;
+    padding: 0 0.52em 0 0.28em;
+  }
+  .roll-hud .roll-time {
+    min-width: 4.5em;
+  }
+}
+@container (max-height:485px) {
+  .roll-hud {
+    --control: 36px;
+    top: 10px;
+  }
+  .roll-world::before {
+    height: 38%;
+  }
+  .roll-guide {
+    display: none;
+  }
+  .roll-panel {
+    top: 15%;
+    height: 57%;
+  }
+  .roll-values {
+    height: 13cqh;
+  }
+  #roll-game h2 {
+    margin-bottom: 2cqh;
+  }
+  .roll-start,
+  .roll-menu {
+    height: 40px;
+    font-size: 15px;
+  }
+  .roll-player {
+    width: 25cqh;
+  }
+}
+@container (max-height:370px) {
+  .roll-player {
+    left: 85%;
+    width: 30cqh;
+  }
+  .roll-panel {
+    top: 18%;
+    height: 68%;
+  }
+  .roll-values {
+    height: 16cqh;
+  }
+  .roll-values span {
+    font-size: 16px;
+  }
+  .roll-values span svg {
+    width: 40px;
+  }
+}
