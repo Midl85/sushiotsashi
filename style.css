@@ -15,7 +15,7 @@
   display: none !important;
 }
 :focus-visible {
-  outline: 3px solid #bc3680;
+  outline: 3px solid #3b6335;
   outline-offset: 2px;
 }
 html {
@@ -23,9 +23,10 @@ html {
 }
 html {
   scroll-behavior: smooth;
-  --pink: #fcb3d4;
+  --pink: #ffbaaa;
+  --sage: #dce8c8;
   --ink: #131313;
-  --paper: #faf9f6;
+  --paper: #faf9f5;
   --grey: #efeeea;
 }
 body {
@@ -82,7 +83,7 @@ nav {
 }
 header {
   height: 96px;
-  gap: min(2.4vw, 36px);
+  gap: min(2.1vw, 32px);
   white-space: nowrap;
   font-weight: 600;
 }
@@ -92,7 +93,7 @@ header {
   margin-right: min(1.6vw, 24px);
 }
 .brand img {
-  width: 60px;
+  width: clamp(72px, 6.3vw, 100px);
   transition: transform 0.28s;
 }
 .brand small {
@@ -165,7 +166,8 @@ label {
   right: 0;
   height: 100%;
   width: 55%;
-  mask-image: linear-gradient(to right, transparent, #000 10%);
+  object-fit: contain;
+  object-position: right;
   z-index: -1;
 }
 h1,
@@ -255,7 +257,6 @@ h1 {
 }
 .set-invite {
   grid-column: 1/-1;
-  background: var(--pink);
   border-radius: 18px;
   padding: 20px;
   gap: 16px;
@@ -285,6 +286,9 @@ nav button {
   letter-spacing: -0.35px;
 }
 nav button.active,
+.set-invite {
+  background: var(--sage);
+}
 .pink,
 .round.on {
   background: var(--pink);
@@ -330,16 +334,47 @@ article {
 }
 .photo {
   width: 100%;
-  overflow: hidden;
   aspect-ratio: 1.55;
   border-radius: 22px;
+  contain: size;
+  min-height: 0;
+  flex: none;
+  padding: 38px 5% 8px;
+  overflow: visible;
 }
-.photo img,
-.detail {
+.dish-image {
+  display: block;
+  filter: drop-shadow(0 7px 5px #3a241723);
+}
+.photo .dish-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: 0.4s;
+  transition: transform 0.28s;
+}
+.dish-image.compact:not(.thumb) {
+  width: 72%;
+  height: 74%;
+}
+.dish-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(34dvh, 255px, 58vw);
+  margin-top: 10px;
+}
+.dish-stage .dish-image:not(.compact) {
+  height: 100%;
+  width: 100%;
+}
+dialog[data-view='dish'] {
+  background: #fff;
+}
+.item .thumb,
+.pick .thumb {
+  width: 68px;
+  height: 54px;
+  flex: none;
+  filter: drop-shadow(0 2px 2px #3a241715);
 }
 .fav,
 .close {
@@ -361,7 +396,7 @@ article {
   position: absolute;
   left: 13px;
   top: 14px;
-  background: var(--pink);
+  background: #ffded4;
   font-weight: 700;
   font-size: 14px;
   border-radius: 18px;
@@ -408,7 +443,7 @@ h3 {
 .dot {
   width: 6px;
   height: 6px;
-  background: #d42b75;
+  background: #cb4135;
   border-radius: 50%;
 }
 .line {
@@ -502,11 +537,6 @@ body:has(dialog[open]) {
   font-size: 26px;
   margin-right: 27px;
 }
-.detail {
-  width: calc(100% + 64px);
-  height: auto;
-  margin: -32px -32px 0;
-}
 .options {
   display: flex;
   background: var(--grey);
@@ -528,10 +558,6 @@ body:has(dialog[open]) {
   align-items: center;
   gap: 12px;
 }
-.item img {
-  width: 70px;
-  border-radius: 12px;
-}
 .item div:nth-child(2) {
   flex: 1;
 }
@@ -551,8 +577,8 @@ body:has(dialog[open]) {
   margin-top: 20px;
 }
 @media (hover: hover) {
-  .photo:hover img {
-    transform: scale(1.05);
+  .photo:hover .dish-image {
+    transform: translateY(-4px) scale(1.03);
   }
   .black:hover {
     background: #363336;
@@ -560,7 +586,7 @@ body:has(dialog[open]) {
   .round:hover,
   nav button:hover,
   .step:hover {
-    background: #ff99c8;
+    background: #ffa38f;
   }
   header button[data-info]:hover,
   footer a:hover {
@@ -589,6 +615,36 @@ body:has(dialog[open]) {
     padding: 14px;
   }
 }
+@media (min-width: 1051px) and (max-width: 1200px) {
+  header {
+    gap: 1.75vw;
+    font-size: 15px;
+  }
+  .phone {
+    font-size: 16px;
+  }
+  #bag {
+    margin-left: -6px;
+  }
+  header button[data-info='contacts'] {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  header {
+    font-size: 14px;
+    gap: 1.55vw;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  .phone {
+    font-size: 16px;
+  }
+  #bag {
+    margin-left: -3px;
+  }
+}
 @media (max-width: 1050px) {
   header button[data-info='delivery'],
   header button[data-info='contacts']:not(.mobile) {
@@ -608,9 +664,7 @@ body:has(dialog[open]) {
   .hero {
     height: 38vw;
   }
-  .food {
-    object-fit: cover;
-  }
+
   .hero p {
     margin: 14px 0 20px;
   }
@@ -630,25 +684,32 @@ body:has(dialog[open]) {
     font-size: 14px;
   }
   .brand img {
-    width: 44px;
+    width: clamp(57px, 16vw, 70px);
   }
+
   .phone,
-  header button[data-info='address'],
-  #bag span {
-    display: none;
+  #bag,
+  #favorites,
+  header .visit,
+  #dock {
+    display: none !important;
   }
-  #bag {
-    margin: 0;
-    height: 41px;
-    padding: 0 11px;
-    gap: 5px;
+  header button[data-info='address'] {
+    font-size: 14px;
+    gap: 4px;
   }
-  #favorites {
-    height: 41px;
-    width: 41px;
+  header button[data-info='address'] svg {
+    width: 18px;
+  }
+  .mobile {
+    width: 36px;
+    height: 40px;
+  }
+  .has-cart footer {
+    padding-bottom: 0;
   }
   .hero {
-    height: max(111vw, 384px);
+    height: max(111vw, 400px);
     max-height: 590px;
     justify-content: flex-start;
     padding: 7% 6%;
@@ -676,14 +737,6 @@ body:has(dialog[open]) {
     width: 1.34em;
     height: 1.34em;
   }
-  #dock {
-    left: 4%;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    height: 52px;
-  }
-  #dock strong {
-    margin-left: auto;
-  }
   .card-order .options {
     font-size: 12px;
     padding: 3px;
@@ -701,16 +754,14 @@ body:has(dialog[open]) {
   }
 
   .food {
-    height: 54%;
+    height: 52.5%;
     width: auto;
     right: -8%;
-    bottom: -1%;
-    mask-image: linear-gradient(transparent, black 7%), linear-gradient(to right, transparent, black 9%);
-    mask-composite: intersect;
+    bottom: 1.4%;
   }
   .rays {
-    width: 10%;
-    left: 17%;
+    width: 9%;
+    left: 15%;
     top: 66%;
   }
   nav {
@@ -758,7 +809,8 @@ body:has(dialog[open]) {
     border-radius: 16px;
   }
   .photo {
-    aspect-ratio: 1.18;
+    aspect-ratio: 1.24;
+    padding: 32px 4% 2px;
   }
   .copy {
     padding: 11px;
@@ -810,16 +862,28 @@ body:has(dialog[open]) {
   #content {
     padding: 23px;
   }
-  .detail {
-    width: calc(100% + 46px);
-    margin: -23px -23px 0;
+  .item .thumb,
+  .pick .thumb {
+    width: 50px;
+    height: 44px;
+  }
+  #content h2 {
+    font-size: clamp(21px, 6.1vw, 26px);
+    margin-right: 34px;
   }
   .item {
     font-size: 14px;
     gap: 8px;
   }
-  .item img {
-    width: 46px;
+}
+@media (max-width: 390px) {
+  .hero .food {
+    height: 50%;
+    right: -6%;
+  }
+  .hero .rays {
+    left: 16%;
+    top: 67%;
   }
 }
 @media (max-width: 370px) {
@@ -847,9 +911,6 @@ body:has(dialog[open]) {
   header {
     gap: 7px;
   }
-  .food {
-    right: -13%;
-  }
 }
 @media (min-width: 561px) and (max-width: 760px) {
   .food {
@@ -860,9 +921,6 @@ body:has(dialog[open]) {
   }
 }
 @media (min-width: 761px) and (max-width: 900px) {
-  .food {
-    object-fit: fill;
-  }
   .hero {
     height: 40vw;
   }
@@ -884,8 +942,7 @@ dialog:is([data-view='builder'], [data-view='picker']) #content {
   background: var(--pink);
 }
 .build-title img {
-  width: 50px;
-  transform: rotate(-8deg);
+  width: 70px;
 }
 .build-title h2 {
   line-height: 1.15;
@@ -931,12 +988,6 @@ dialog:is([data-view='builder'], [data-view='picker']) #content {
 .pick + .pick {
   border-top: 1px solid var(--grey);
 }
-.pick img {
-  width: 68px;
-  aspect-ratio: 1.35;
-  object-fit: cover;
-  border-radius: 12px;
-}
 .pick span {
   flex: 1;
   font-weight: 600;
@@ -959,7 +1010,7 @@ dialog:is([data-view='builder'], [data-view='picker']) #content {
 @media (hover: hover) {
   .pick:hover,
   .options button:not(.selected):hover {
-    background: #fff0f6;
+    background: #fff0e9;
   }
 }
 .builder-tools {
@@ -974,11 +1025,11 @@ dialog:is([data-view='builder'], [data-view='picker']) #content {
   min-height: 36px;
 }
 .builder-tools button:disabled {
-  color: #7b234d;
+  color: #85392a;
 }
 .builder-tools button:hover,
 .picker-top button:hover {
-  color: #ae145f;
+  color: #a0412d;
 }
 .builder-bottom {
   position: sticky;
@@ -1049,7 +1100,7 @@ textarea {
     gap: 10px;
   }
   .build-title img {
-    width: 39px;
+    width: 54px;
   }
   .builder-body {
     padding-block: 13px;
@@ -1073,10 +1124,6 @@ textarea {
     gap: 8px;
     font-size: 14px;
     padding: 7px;
-  }
-  .pick img {
-    width: 56px;
-    aspect-ratio: 1.15;
   }
   .pick small,
   .builder-bottom small {
@@ -1111,8 +1158,10 @@ textarea {
   .pick {
     gap: 5px;
   }
-  .pick img {
-    width: 45px;
+  .item .thumb,
+  .pick .thumb {
+    width: 40px;
+    height: 36px;
   }
   .builder-tools {
     font-size: 13px;

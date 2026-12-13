@@ -38,14 +38,14 @@
         pieces += count
         total += price
         return `<button class="pick" data-edit="${index}" aria-label="Заменить ${title}, ${count} шт., ${money(price)}">
-       <img src="img/${id}.webp" alt="">
+       ${dishImage(id, 'thumb')}
        <span>${title}<small>${count} шт.</small></span><b>${money(price)}</b>${icon('chevron')}
      </button>`
       })
       .join('')
     const people = ids.length / 2
     show(
-      `<div class="build-title"><img src="cat.svg" alt=""><h2>Свой сет</h2></div>
+      `<div class="build-title"><img src="mark.svg" alt=""><h2>Свой сет</h2></div>
      <div class="builder-body">
       <div class="guests"><strong>Сколько вас?</strong>
        <div class="options" role="group" aria-label="Число гостей">${[1, 2, 3, 4].map((n) => `<button data-guests="${n}" aria-pressed="${people === n}" class="${people === n ? 'selected' : ''}">${n}</button>`).join('')}</div>
@@ -74,7 +74,7 @@
       options
         .map(
           ({ id, title, options, desc }) => `
-      <button class="pick" data-replace="${id}"><img loading="lazy" src="img/${id}.webp" alt="">
+      <button class="pick" data-replace="${id}">${dishImage(id, 'thumb')}
        <span>${title}<small>${options[0][0]} шт.${desc ? ' · ' + desc : ''}</small></span><b>${money(options[0][1])}</b>
       </button>`,
         )

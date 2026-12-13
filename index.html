@@ -2,23 +2,26 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Мастерская Суши от Саши — доставка суши и роллов в Ступино</title>
     <meta
       name="description"
       content="Соберите сет на компанию из любимых роллов. Суши, сеты, горячие роллы и десерты с доставкой по Ступино."
     />
     <link rel="preload" href="display.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="icon" href="cat.svg" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="restaurant.css?v=4" />
   </head>
   <body>
     <header>
       <a class="brand" href="./"
-        ><img src="cat.svg" alt="" /><span><small>Мастерская</small>СУШИ<br />ОТ САШИ</span></a
+        ><img src="mark.svg" alt="" /><span><small>Мастерская</small>СУШИ<br />ОТ САШИ</span></a
       >
       <button data-info="address"><i data-icon="pin"></i>Ступино</button>
-      <button data-info="delivery">Доставка</button><button data-info="contacts">Контакты</button>
+      <a class="visit" href="#restaurant">Ресторан</a><button data-info="delivery">Доставка</button
+      ><button data-info="contacts">Контакты</button>
       <a class="phone" href="tel:+79671607000">+7 (967) 160-70-00</a>
       <button class="round" id="favorites" aria-label="Избранное"><i data-icon="heart"></i></button>
       <button class="black" id="bag"><i data-icon="bag"></i><span>Корзина</span><b>0</b></button>
@@ -26,9 +29,9 @@
         <i data-icon="bars"></i>
       </button>
     </header>
-    <main>
+    <main id="store">
       <section class="hero">
-        <img class="food" fetchpriority="high" src="hero.webp" alt="Ролл в палочках" />
+        <img class="food" fetchpriority="high" src="salmon.webp" alt="Ролл в палочках" />
         <h1>
           СУШИ<svg
             aria-hidden="true"
@@ -73,11 +76,106 @@
         </div>
       </section>
     </main>
+    <main id="restaurant" hidden>
+      <div class="room-top">
+        <h1>Наш ресторан</h1>
+        <div>
+          <a href="#catalog" class="return"><i data-icon="back"></i>К меню</a
+          ><a href="#booking" class="black"><i data-icon="calendar"></i>Забронировать столик</a>
+        </div>
+      </div>
+      <div class="rooms" aria-label="Фотографии ресторана">
+        <button data-room="0">
+          <img loading="lazy" src="restaurant/hall.webp" alt="Зал с зелёными креслами и открытой стойкой" /><i
+            data-icon="expand"
+          ></i>
+        </button>
+        <button data-room="1">
+          <img loading="lazy" src="restaurant/tables.webp" alt="Столики у стены с подсветкой" /><i
+            data-icon="expand"
+          ></i>
+        </button>
+        <button data-room="2">
+          <img loading="lazy" src="restaurant/bar.webp" alt="Большой стол у стойки и детский уголок" /><i
+            data-icon="expand"
+          ></i>
+        </button>
+      </div>
+      <div class="visit-info">
+        <section class="address">
+          <h2>В гости к Саше</h2>
+          <p>
+            На двоих подойдут столики у мягкого дивана. Если собираетесь компанией, попросите большой стол в
+            центре зала. Рядом с ним есть игрушечная кухня для детей.
+          </p>
+          <div>
+            <i data-icon="pin"></i>
+            <div>
+              Ступино, Приокский переулок, 9, корп. 1<br />
+              <a target="_blank" rel="noopener" id="directions" href="https://yandex.ru/maps/"
+                >Открыть на карте ↗</a
+              >
+            </div>
+          </div>
+          <div><i data-icon="clock"></i>Ежедневно с 11:00 до 23:00</div>
+          <div><i data-icon="phone"></i><a href="tel:+79671607000">+7 (967) 160-70-00</a></div>
+        </section>
+        <form id="booking" autocomplete="on">
+          <h2>Заявка на столик</h2>
+          <div id="booking-hours">Ежедневно с 11:00 до 23:00 по Москве</div>
+          <div class="form-grid">
+            <label>Дата<input id="date" type="date" required /></label>
+            <label>Время, МСК<input id="time" type="time" required aria-describedby="booking-hours" /></label>
+            <label
+              >Гости<input id="guests" type="number" min="1" value="2" inputmode="numeric" required
+            /></label>
+            <label class="wide"
+              >Ваше имя<input
+                id="guest"
+                autocomplete="given-name"
+                placeholder="Как к вам обращаться"
+                maxlength="60"
+                required
+            /></label>
+            <label class="wide"
+              >Телефон<input
+                id="tel"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+7 (___) ___-__-__"
+                maxlength="24"
+                required
+            /></label>
+            <label class="wide"
+              >Пожелания<textarea
+                id="notes"
+                rows="2"
+                maxlength="300"
+                placeholder="Например, столик у окна"
+              ></textarea>
+            </label>
+          </div>
+          <p>
+            На следующем шаге выберите WhatsApp или SMS. Столик будет забронирован, когда ресторан подтвердит
+            заявку.
+          </p>
+          <button class="black" type="submit">Подготовить заявку <i data-icon="right"></i></button>
+        </form>
+      </div>
+    </main>
+    <div class="tabbar" role="navigation" aria-label="Основное меню">
+      <a href="#catalog" data-tab="menu"><i data-icon="grid"></i>Меню</a>
+      <button data-build data-tab="builder"><i data-icon="die"></i>Свой сет</button>
+      <a href="#restaurant" data-tab="restaurant"><i data-icon="store"></i>Ресторан</a>
+      <a href="#favorites" data-tab="favorites"><i data-icon="heart"></i>Избранное</a>
+      <button data-basket data-tab="cart"><i data-icon="bag"></i><b hidden></b><span>Корзина</span></button>
+    </div>
     <button class="black" id="dock" hidden>
       <i data-icon="bag"></i><span>Корзина</span><strong></strong><i data-icon="right"></i>
     </button>
     <footer>
-      <strong>Мастерская Суши от Саши</strong
+      <a class="visit" href="#restaurant">Ресторан</a>
+      <a class="footer-logo" href="./"><img src="mark.svg" alt="" width="58" />Мастерская Суши от Саши</a
       ><button data-info="address">Ступино, Приокский переулок, 9, корп. 1</button
       ><a href="tel:+79671607000">+7 (967) 160-70-00</a><a href="https://t.me/sushiotsashi">Telegram ↗</a>
     </footer>
@@ -86,7 +184,10 @@
       <div id="content"></div>
     </dialog>
     <script src="menu.js"></script>
-    <script src="app.js?v=3"></script>
-    <script src="builder.js?v=3"></script>
+    <script src="frames.js"></script>
+    <script src="plates.js?v=4"></script>
+    <script src="app.js?v=4"></script>
+    <script src="restaurant.js?v=4"></script>
+    <script src="builder.js?v=4"></script>
   </body>
 </html>

@@ -1,5 +1,13 @@
 const $ = (s) => document.querySelector(s)
 const paths = {
+  clock: 'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2',
+  grid: 'M4 3h4q2 0 2 2v3q0 2-2 2H5q-2 0-2-2V5q0-2 1-2ZM15 3h4q2 0 2 2v3q0 2-2 2h-4q-1 0-1-2V5q0-2 1-2ZM5 14h3q2 0 2 2v3q0 2-2 2H5q-2 0-2-2v-3q0-2 2-2ZM16 14h3q2 0 2 2v3q0 2-2 2h-3q-2 0-2-2v-3q0-2 2-2Z',
+  store:
+    'M4 12v9h16v-9M5 3h14l3 6a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9L5 3ZM9 9l1-6m5 6-1-6m-5 18v-6h6v6',
+  calendar: 'M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5',
+  expand: 'M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5',
+  phone: 'M6 3H4Q2 3 3 8c1 6 7 12 13 13q5 1 5-1v-4l-5-2-2 2a14 14 0 0 1-6-6l2-2-2-5Z',
+
   die: 'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4ZM8 8h.6v.6H8zM15.4 15.4h.6v.6h-.6zM11.7 11.7h.6v.6h-.6Z',
   right: 'M4 12h16M14 6l6 6-6 6',
   back: 'M20 12H4M10 6l-6 6 6 6',
@@ -71,6 +79,11 @@ function updateCart() {
   const entries = cartRows()
   const num = entries.reduce((a, item) => a + item.num, 0)
   const total = entries.reduce((a, item) => a + item.num * item.price, 0)
+  const badge = $('[data-tab="cart"] b')
+  badge.hidden = !num
+  badge.textContent = num
+  $('[data-tab="cart"] span').textContent = num ? money(total) : 'Корзина'
+  $('[data-tab="cart"]').setAttribute('aria-label', `Корзина, позиций: ${num}, ${money(total)}`)
   $('#bag b').textContent = num
   $('#bag').setAttribute('aria-label', `Корзина, позиций: ${num}, ${money(total)}`)
   $('#dock strong').textContent = money(total)
@@ -97,10 +110,10 @@ function cardOrder(p) {
   const [count, price] = p.options[n]
   return `${sizes(p, n)}<div class="line"><span>${money(price)}</span>${cart[key] ? step(key) : `<button class="round plus pink" aria-label="Добавить ${p.title}${count ? ' ' + count + ' шт.' : ''}" data-plus="${key}">+</button>`}</div>`
 }
-function card(p, index) {
+function card(p) {
   const { id, title, desc } = p
   const badge = id === 22 ? 'Классика' : id === 0 ? '24 шт.' : ''
-  return `<article data-product="${id}"><button class="photo" data-id="${id}" aria-label="${title}"><img loading="${index < 4 ? 'eager' : 'lazy'}" src="img/${id}.webp" alt="${title}"></button>
+  return `<article data-product="${id}"><button class="photo" data-id="${id}" aria-label="${title}">${dishImage(id)}</button>
  ${badge ? '<span class="tag">' + badge + '</span>' : ''}
  <button aria-pressed="${fav.includes(id)}" aria-label="${title} в избранном" class="round fav ${fav.includes(id) ? 'on' : ''}" data-fav="${id}">${icon('heart')}</button>
  <div class="copy"><h3><button data-id="${id}">${title}</button></h3>
@@ -140,7 +153,12 @@ function render() {
   updateCart()
 }
 function select(c) {
+  if ($('#store').hidden || location.hash === '#favorites' || c === 'Избранное') {
+    history.replaceState(null, '', c === 'Избранное' ? '#favorites' : '#catalog')
+    showStore()
+  }
   cat = c
+  highlightTab(c === 'Избранное' ? 'favorites' : 'menu')
   search.value = ''
   render()
   $('#catalog').scrollIntoView()
@@ -159,7 +177,7 @@ function product(id, n = selectedSize.get(id) ?? menu[id].options.length - 1) {
   const p = menu[id],
     key = id + '-' + n
   show(
-    `<img class="detail" src="img/${id}.webp" alt="${p.title}"><h2>${p.title}</h2>${p.desc ? '<p>' + p.desc + '</p>' : ''}
+    `<div class="dish-stage">${dishImage(id)}</div><h2>${p.title}</h2>${p.desc ? '<p>' + p.desc + '</p>' : ''}
  ${sizes(p, n)}
  <div class="line">${money(p.options[n][1])}<button class="black" data-add="${key}">В корзину</button></div>`,
     'dish',
@@ -181,7 +199,11 @@ function changeCart(keys, amount = 1) {
   persist('cart', cart)
   updateCart()
   if (amount > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const target = headerVisible ? $('#bag b') : $('#dock strong')
+    const target = window.matchMedia('(max-width:760px)').matches
+      ? $('[data-tab="cart"] i')
+      : headerVisible
+        ? $('#bag b')
+        : $('#dock strong')
     target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.17)' }, { transform: 'scale(1)' }], {
       duration: 280,
     })
@@ -202,7 +224,7 @@ function basket(order = false) {
       total += sum
       const name = product.title + (count ? ' (' + count + ' шт.)' : '')
       summary += name + ' × ' + num + ' — ' + money(sum) + '\n'
-      return `<div class="item"><img src="img/${product.id}.webp" alt=""><div>${name}<br><small>${order ? num + ' × ' + money(price) : money(sum)}</small></div>${order ? '' : step(key)}</div>`
+      return `<div class="item">${dishImage(product.id, 'thumb')}<div>${name}<br><small>${order ? num + ' × ' + money(price) : money(sum)}</small></div>${order ? '' : step(key)}</div>`
     })
     .join('')
   summary += 'Итого без доставки: ' + money(total)
