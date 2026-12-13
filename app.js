@@ -41,8 +41,8 @@ function render(){
  <button aria-pressed="${fav.includes(id)}" aria-label="Избранное" class="round fav ${fav.includes(id)?'on':''}" data-fav="${id}">${icon('heart')}</button>
  <div class="copy"><h3><button data-id="${id}">${title}</button></h3>
  ${count?'<small>'+count+' шт.</small>':''}<p>${desc}</p>
- <div class="line">${money(options.at(-1)[1])}${qty(key)?step(key):`<button class="round plus pink" aria-label="Добавить ${title}" data-${options.length>1?'id':'plus'}="${options.length>1?id:key}">+</button>`}</div></div></article>`
- }).join('')||`<div class="empty">${q?'Ничего не нашли. Попробуйте другое название.':'Нажмите на сердечко, чтобы сохранить блюдо.'}<br><button class="black" data-cat="Популярное">К меню</button></div>`
+ <div class="line">${money(options.at(-1)[1])}${qty(key)?step(key):`<button class="round plus gold" aria-label="Добавить ${title}" data-${options.length>1?'id':'plus'}="${options.length>1?id:key}">+</button>`}</div></div></article>`
+ }).join('')||`<div class="empty">${q?'Ничего не нашли. Попробуйте другое название.':'Нажмите на сердечко, чтобы сохранить блюдо.'}<br><button class="primary" data-cat="Популярное">К меню</button></div>`
 }
 function select(c){
  cat=c;search.value='';render()
@@ -59,7 +59,7 @@ function product(id,n=menu[id].options.length-1){
  const {title,desc,options}=menu[id],key=id+'-'+n
  show(`<img class="detail" src="img/${id}.webp" alt="${title}"><h2>${title}</h2><p>${desc}</p>
  ${options.length>1?`<div class="options">${options.map(([count],i)=>`<button data-size="${id}-${i}" class="${i===n?'selected':''}">${count} шт.</button>`).join('')}</div>`:''}
- <div class="line">${money(options[n][1])}<button class="black" data-add="${key}">В корзину</button></div>`)
+ <div class="line">${money(options[n][1])}<button class="primary" data-add="${key}">В корзину</button></div>`)
 }
 function change(k,n){
  cart[k]=qty(k)+n
@@ -67,10 +67,10 @@ function change(k,n){
  localStorage.cart=JSON.stringify(cart)
  render()
 }
-const tel='<a class="black" href="tel:+79671607000">+7 (967) 160-70-00</a>'
+const tel='<a class="primary" href="tel:+79671607000">+7 (967) 160-70-00</a>'
 const address='г. Ступино, Приокский переулок, 9, корп. 1'
 const delivery='Уточните зону, стоимость и время доставки по телефону кафе.'
-const wa='<a class="black" target="_blank" rel="noopener" href="https://wa.me/qr/PGR4CUCDCUDGK1">Открыть WhatsApp ↗</a>'
+const wa='<a class="primary" target="_blank" rel="noopener" href="https://wa.me/qr/PGR4CUCDCUDGK1">Открыть WhatsApp ↗</a>'
 let summary
 function basket(order=false){
  let total=0
@@ -83,8 +83,8 @@ function basket(order=false){
  return `<div class="item"><img src="img/${id}.webp" alt=""><div>${name}<br><small>${order?num+' × '+money(price):money(sum)}</small></div>${order?'':step(k)}</div>`
  }).join('')
  summary+='Итого без доставки: '+money(total)
- const next=order?`<p>Скопируйте заказ и отправьте его кафе в WhatsApp или позвоните. Адрес и стоимость доставки согласуйте с оператором.</p><button class="step" id="copy">Скопировать заказ</button>${wa}${tel}`:'<button class="black" id="order">К оформлению</button>'
- show(`<h2>${order?'Ваш заказ':'Корзина'}</h2>${rows?rows+'<div class="line">Итого <span>'+money(total)+'</span></div><p class="muted">Без учёта доставки</p>'+next:'<p>Здесь пока пусто</p><button class="black" data-cat="Популярное">Выбрать блюда</button>'}`)
+ const next=order?`<p>Скопируйте заказ и отправьте его кафе в WhatsApp или позвоните. Адрес и стоимость доставки согласуйте с оператором.</p><button class="step" id="copy">Скопировать заказ</button>${wa}${tel}`:'<button class="primary" id="order">К оформлению</button>'
+ show(`<h2>${order?'Ваш заказ':'Корзина'}</h2>${rows?rows+'<div class="line">Итого <span>'+money(total)+'</span></div><p class="muted">Без учёта доставки</p>'+next:'<p>Здесь пока пусто</p><button class="primary" data-cat="Популярное">Выбрать блюда</button>'}`)
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button')
