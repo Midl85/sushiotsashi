@@ -1,0 +1,225 @@
+body:has(.gate) {
+  max-width: 1080px;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 32px 0;
+}
+.gate {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  background: white;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 590px;
+  width: 100%;
+  box-shadow: 0 10px 40px #34241509;
+}
+.welcome {
+  background: var(--pink);
+  padding: 36px 8%;
+  position: relative;
+  overflow: hidden;
+}
+.welcome .brand {
+  position: relative;
+  z-index: 1;
+}
+.gate-food {
+  position: absolute;
+  width: 135%;
+  right: -30%;
+  top: 52%;
+  transform: translateY(-42%);
+}
+.signin {
+  padding: 42px clamp(28px, 5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+.signin .return-link {
+  color: #5d5c56;
+  font-size: 15px;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  align-self: flex-end;
+}
+.signin .testbadge {
+  display: inline-block;
+  background: #dce8c8;
+  padding: 7px 13px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.signin h1 {
+  font-size: clamp(28px, 3.3vw, 42px);
+  line-height: 1.13;
+  margin: 14px 0;
+  transform: none;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.signin p {
+  line-height: 1.46;
+  color: #575650;
+}
+.signin label {
+  display: block;
+  color: var(--ink);
+  background: none;
+  height: auto;
+  padding: 0;
+  margin: 25px 0 8px;
+  font-size: 15px;
+}
+.key-field {
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 4px 14px;
+  gap: 6px;
+}
+.key-field:focus-within {
+  box-shadow: 0 0 0 2px #809655;
+}
+.key-field input {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+.key-field button {
+  font-size: 14px;
+  color: #496333;
+  font-weight: 600;
+}
+#enter button.black {
+  width: 100%;
+  margin: 16px 0;
+  height: 52px;
+}
+#enter button:disabled {
+  opacity: 0.55;
+}
+#issue {
+  color: #a0392c;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.signin .footnote {
+  font-size: 14px;
+  max-width: 42ch;
+}
+#private-tools {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+#private-tools button {
+  font-size: 14px;
+  font-weight: 600;
+}
+#private-tools .leave {
+  color: #964437;
+}
+#testline #private-tools a {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  body:has(.gate) {
+    max-width: 470px;
+    padding: 12px 0;
+  }
+  .gate {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    border-radius: 22px;
+  }
+  .welcome {
+    min-height: 138px;
+    padding: 18px;
+  }
+  .gate-food {
+    width: 66%;
+    top: 48%;
+    right: -15%;
+  }
+  .signin {
+    padding: 21px;
+    gap: 16px;
+  }
+  .signin .return-link {
+    font-size: 14px;
+  }
+  #testline #private-tools a,
+  #private-tools button {
+    font-size: 12px;
+  }
+  #testline #private-tools {
+    gap: 10px;
+  }
+  #testline > span {
+    display: none;
+  }
+  #testline #private-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.key-field input:focus-visible {
+  outline: none;
+}
+.signin h1 {
+  overflow-wrap: anywhere;
+}
+.adminbar .brand small {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 3px;
+  letter-spacing: 1.2px;
+}
+@media (max-width: 760px) {
+  .adminbar .brand small {
+    font-size: 8px;
+  }
+  .adminbar .brand {
+    margin-right: 0;
+  }
+  .filters:has([data-filter]) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+  }
+  .filters [data-filter] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: clamp(12px, 3.55vw, 14px);
+    padding: 6px 0;
+    border-radius: 14px;
+  }
+  .filters [data-filter] b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .adminbar > .soft {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .adminbar .brand img {
+    width: 44px;
+  }
+  .signin h1 {
+    font-size: 24px;
+  }
+}

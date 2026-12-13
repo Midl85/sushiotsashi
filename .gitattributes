@@ -1,0 +1,3 @@
+*.enc binary
+*.wasm binary
+demo/vendor/* linguist-vendored

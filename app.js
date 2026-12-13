@@ -230,7 +230,7 @@ function basket(order = false) {
   summary += 'Итого без доставки: ' + money(total)
   const next = order
     ? `<p>Скопируйте заказ и отправьте его кафе в WhatsApp или позвоните. Адрес и стоимость доставки согласуйте с оператором.</p><button class="step" id="copy">Скопировать заказ</button>${wa}${tel}<button data-basket>Вернуться в корзину</button>`
-    : '<button class="black" id="order">К оформлению</button>'
+    : '<button class="black" id="order">К оформлению</button><a class="try-order" href="cabinet.html?cart=1#checkout">Тестовый заказ в кабинете</a>'
   show(
     `<h2>${order ? 'Ваш заказ' : 'Корзина'}</h2>${rows ? rows + '<div class="line">Итого <span>' + money(total) + '</span></div><p class="muted">Без учёта доставки</p>' + next : '<p>Здесь пока пусто</p><button class="black" data-cat="Популярное">Выбрать блюда</button>'}`,
     order ? 'checkout' : 'basket',

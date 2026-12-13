@@ -1190,3 +1190,12 @@ textarea {
     padding-block: 7px;
   }
 }
+
+.entry {gap:6px;min-height:42px}
+.entry svg{width:22px;height:22px}
+.entry:hover,.try-order:hover{color:#873924}
+.try-order{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1051px) and (max-width:1280px){header button[data-info="contacts"]{display:none}header{gap:1.55vw}}
+@media(min-width:761px) and (max-width:1130px){.entry span{display:none}.entry{margin-left:auto}.phone{display:none}}
+@media(max-width:760px){.entry{font-size:14px;gap:4px}.entry svg{width:20px;height:20px} header button[data-info=address]{display:none}}
+@media(max-width:360px){.entry{font-size:13px}.entry svg{width:17px}}
