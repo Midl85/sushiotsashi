@@ -40,7 +40,7 @@ if (mode === 'restore') {
     .split('<body>')[1]
     .split('<script')[0]
     .replaceAll('href="./"', 'href="cabinet.html"')
-  const names = ['menu', 'frames', 'plates', 'app', 'restaurant', 'builder', 'orders', 'admin']
+  const names = ['menu', 'frames', 'plates', 'app', 'restaurant', 'builder', 'orders', 'crm', 'admin']
   const scripts = await Promise.all(
     names.map(async (n) => {
       let js = await pub(n + '.js')
@@ -53,15 +53,16 @@ if (mode === 'restore') {
           .replace('await fetch(', 'await demoRequest(')
           .replace('href="/signout-with-chatgpt?return_to=/"', 'href="./" data-leave')
           .replace('h(session.email)', "'Тестовый профиль'")
-          .replace("if (!readState('examples', false))", 'if (session.firstVisit)')
+          .replace("if (!readState('examples-crm', false))", 'if (session.firstVisit)')
       }
       return js
     }),
   )
   const api = (await read('server/api.js')).replace('export async function handle', 'async function handle')
   const schema = await read('drizzle/0000_restaurant.sql')
-  const style = await pub('order.css')
-  const app = { html, style, schema, api, scripts }
+  const crm = await read('drizzle/0001_customers.sql')
+  const style = (await pub('order.css')) + '\n' + (await pub('crm.css'))
+  const app = { html, style, schema, crm, api, scripts }
   await seal('demo/office.enc', Buffer.from(JSON.stringify(app)))
   const zip = execFileSync('git', ['-C', source, 'archive', '--format=zip', 'HEAD'], {
     maxBuffer: 60 * 1024 * 1024,

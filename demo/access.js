@@ -37,7 +37,7 @@ async function derive(master, salt) {
   )
 }
 async function openFile(master, file) {
-  const result = await fetch('demo/' + file + '.enc?v=1')
+  const result = await fetch('demo/' + file + '.enc?v=2')
   if (!result.ok) throw Error('Файл недоступен. Обновите страницу через минуту.')
   const bytes = new Uint8Array(await result.arrayBuffer())
   return crypto.subtle.decrypt(
@@ -55,11 +55,18 @@ async function setup(master, payload) {
     if (!raw) {
       const db = new SQL.Database()
       db.run(payload.schema)
+      db.run(payload.crm)
       return db
     }
     const bytes = from64(raw)
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, dbKey, bytes.slice(12))
-    return new SQL.Database(new Uint8Array(plain))
+    const db = new SQL.Database(new Uint8Array(plain))
+    // Preserve orders and contacts from the previous encrypted Pages release.
+    if (!db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='loyalty'").length) {
+      db.run(payload.crm)
+      await save(db)
+    }
+    return db
   }
   async function save(db) {
     const iv = crypto.getRandomValues(new Uint8Array(12))
@@ -141,7 +148,7 @@ async function setup(master, payload) {
         if (response.ok && options.method === 'POST') await save(db)
         if (response.ok && path === '/api/me') {
           const data = await response.json()
-          data.firstVisit = !db.exec("SELECT id FROM orders WHERE token='demo0' LIMIT 1").length
+          data.firstVisit = !db.exec("SELECT id FROM orders WHERE token='demo0' AND uid='demo-0' LIMIT 1").length
           return Response.json(data)
         }
         return response
