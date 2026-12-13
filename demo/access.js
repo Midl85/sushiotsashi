@@ -244,6 +244,9 @@ document.querySelector('#reveal').onclick = (e) => {
   e.currentTarget.textContent = codeInput.type === 'text' ? 'Скрыть' : 'Показать'
 }
 try {
+  button.textContent = 'Войти'
+  button.disabled = false
+  document.querySelector('#reveal').disabled = false
   const saved = JSON.parse(sessionStorage.getItem(storeKey))
   if (saved?.until > Date.now()) enter(saved.value, saved.until)
   else remember(null)
