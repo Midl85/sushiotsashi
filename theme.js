@@ -8,7 +8,7 @@
 
   function apply(theme) {
     root.dataset.theme = theme
-    if (bar) bar.content = theme === 'dark' ? '#141416' : '#faf9f5'
+    if (bar) bar.content = theme === 'dark' ? '#190f12' : '#fff9f1'
     document.querySelectorAll('sushi-theme').forEach((control) => control.refresh?.())
   }
 

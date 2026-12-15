@@ -35,7 +35,7 @@
   position: absolute;
   right: 4%;
   bottom: 10%;
-  background: #dcf68c;
+  background: #ffdfb1;
   box-shadow: 0 4px var(--ink);
   border: 2px solid;
   border-radius: 100px;
@@ -58,7 +58,7 @@
 @media (hover: hover) {
   .roll-play:hover,
   .hero:has(.roll-arm:hover) .roll-play {
-    background: #e9ffad;
+    background: #fff1dc;
     transform: rotate(2deg) translateY(-4px);
     box-shadow: 0 7px var(--ink);
   }
@@ -176,7 +176,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, #ffb9aa 0%, #ffdbb6 45%, #fff5cf 86%);
+  background: linear-gradient(180deg, #e6beac 0%, #f6dcbc 45%, #fff0d9 86%);
   overflow: hidden;
 }
 .roll-world::before {
@@ -239,7 +239,7 @@
 }
 .roll-hud button:hover,
 .roll-hud .roll-audio[aria-pressed='true'] {
-  background: #def698;
+  background: #ffdeb5;
 }
 .roll-hud svg,
 .roll-panel svg {
@@ -273,7 +273,7 @@
 .roll-progress {
   display: none;
   position: absolute;
-  background: #283d2f;
+  background: #681a31;
   inset: 0 0 auto;
   height: 6px;
   transform-origin: left;
@@ -360,7 +360,7 @@
   padding: 0 1.65em;
 }
 .roll-start svg {
-  color: #dcf68c;
+  color: #ffdfb1;
   width: 1em;
 }
 .roll-menu {
@@ -370,11 +370,11 @@
 }
 @media (hover: hover) {
   .roll-start:hover {
-    background: #2b4333;
+    background: #67192c;
     transform: translateY(-2px);
   }
   .roll-menu:hover {
-    background: #def698;
+    background: #ffdeb5;
   }
 }
 .roll-guide {
@@ -595,7 +595,7 @@
   [data-theme='dark'] .roll-play {
     --ink: #22181a;
     color: var(--ink);
-    background: #d2ed91;
+    background: #f4d8b6;
   }
   [data-theme='dark'] #roll-game {
     background: #262333;
@@ -605,7 +605,7 @@
       radial-gradient(circle at 22% 17%, #ffe1a3 0 2.5%, #ffc4922e 2.65%, transparent 10%),
       radial-gradient(circle, #fff5cdad 1px, transparent 1.5px) 5px 8px / 83px 113px,
       radial-gradient(circle, #ffe2cc73 1px, transparent 1.5px) 28px 30px / 131px 67px,
-      linear-gradient(#1b2138, #472b49 52%, #a6534b 85%);
+      linear-gradient(#271224, #58203a 52%, #a45250 85%);
   }
   [data-theme='dark'] .roll-world::before {
     filter: brightness(0.62) saturate(0.86);
@@ -618,13 +618,13 @@
     text-shadow: 0 0.077em #a64033;
   }
   [data-theme='dark'] .roll-hud > * {
-    background: #131626e6;
+    background: #280f18e6;
     color: #ffefe0;
   }
   [data-theme='dark'] .roll-hud button:hover,
   [data-theme='dark'] .roll-hud .roll-audio[aria-pressed='true'] {
     color: var(--forest);
-    background: #303b30;
+    background: #652a3e;
   }
   [data-theme='dark'] .roll-guide {
     color: #fff3dc;
@@ -632,7 +632,7 @@
   }
   [data-theme='dark'] .roll-start {
     background: var(--forest);
-    color: #182113;
+    color: #471422;
   }
   [data-theme='dark'] .roll-menu {
     background: #211c2c;
@@ -642,7 +642,7 @@
     background: #362c43;
   }
   [data-theme='dark'] .roll-start:hover {
-    background: #def698;
+    background: #ffdeb5;
   }
   [data-theme='dark'] .roll-start svg {
     color: inherit;
@@ -653,4 +653,28 @@
   [data-theme='dark'] .roll-pop {
     -webkit-text-stroke-color: #211b2a;
   }
+}
+/* The game badge sits on the same cream banner in both themes. */
+[data-theme] .hero .roll-play {
+  --ink: #491325;
+  color: #451022;
+  background: #fff0d6;
+  border-color: #4c1721;
+  box-shadow: 0 4px #431320;
+}
+[data-theme] .hero .roll-play svg path:first-child {
+  fill: #fff0d9;
+}
+[data-theme] .hero .roll-play svg circle {
+  fill: #973e4e;
+}
+@media (hover: hover) {
+  [data-theme] .hero .roll-play:hover,
+  [data-theme] .hero:has(.roll-arm:hover) .roll-play {
+    background: #ffdfb8;
+    box-shadow: 0 7px #431320;
+  }
+}
+[data-theme] .hero .roll-play:active {
+  box-shadow: 0 1px #431320;
 }

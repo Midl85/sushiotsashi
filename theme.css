@@ -20,7 +20,7 @@ sushi-theme svg {
   display: none;
 }
 [data-theme='dark'] sushi-theme button {
-  color: #ffd598;
+  color: var(--pink);
 }
 header sushi-theme {
   margin-right: min(0px, calc(9px - min(2.1vw, 32px)));
@@ -37,10 +37,10 @@ header sushi-theme {
 }
 @media (hover: hover) {
   sushi-theme button:hover {
-    background: #dedfd6;
+    background: #f1e0cf;
   }
   [data-theme='dark'] sushi-theme button:hover {
-    background: #493629;
+    background: #58303b;
   }
   sushi-theme button:hover svg {
     transform: rotate(22deg);
@@ -115,291 +115,544 @@ header sushi-theme {
     display: none;
   }
 }
+/* The header and banner use the same brand colors in both palettes. */
+html {
+  --wine: #61172a;
+  --cream: #ffeed6;
+  --sand: #f4d8b6;
+}
+header {
+  height: 94px;
+  position: relative;
+  isolation: isolate;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--wine);
+  box-shadow: 0 0 0 100vmax var(--wine);
+  clip-path: inset(0 -100vmax);
+}
+header .brand,
+.welcome .brand {
+  gap: 12px;
+  font:
+    720 23px/1 Golos,
+    sans-serif;
+  letter-spacing: -0.047em;
+  color: var(--cream);
+}
+header .brand small,
+.welcome .brand small {
+  text-transform: none;
+  letter-spacing: 0.012em;
+  font:
+    450 15px/1.1 Golos,
+    sans-serif;
+  margin: 0 0 3px 1px;
+  color: #ebc89f;
+}
+header .brand img,
+.welcome .brand img {
+  width: 83px;
+}
+.brand:hover img {
+  transform: none;
+}
+[data-theme] header :is(sushi-theme button, #favorites) {
+  background: #f6dcc609;
+  box-shadow: inset 0 0 0 1px #ffdeb932;
+  color: #ffe7c2;
+}
+[data-theme] header #favorites.on {
+  background: var(--sand);
+  color: var(--wine);
+}
+[data-theme] header #bag {
+  background: var(--sand);
+  color: #471422;
+}
+header #bag b {
+  background: #56192a;
+  color: var(--cream);
+}
+[data-theme] header :focus-visible {
+  outline-color: var(--sand);
+}
+
+[data-theme] .hero {
+  background:
+    radial-gradient(ellipse 63% 113% at 73% 37%, #ffecd0, transparent 89%),
+    linear-gradient(112deg, #f6dfc3, #f1cfaa);
+  box-shadow: inset 0 0 0 1px #ffefd7aa;
+}
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.hero::before {
+  z-index: -3;
+  width: 37%;
+  left: 72.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(154deg, #9e2d46, #762036 58%, #57162a);
+  box-shadow:
+    0 0 0 13px #781f3008,
+    0 0 0 14px #7f233a72,
+    0 0 0 24px #63172809,
+    0 0 0 25px #7f233a45;
+}
+.hero::after {
+  inset: 0;
+  z-index: -2;
+  opacity: 0.85;
+  background: url(cream-waves.svg) center bottom / 100% 100% no-repeat;
+}
+.hero .food {
+  filter: drop-shadow(-3px 14px 14px #1c080757);
+}
+.hero h1 {
+  color: #531328;
+}
+.hero p {
+  color: #562430;
+}
+.hero .sun {
+  color: #58152a;
+}
+.hero .sun path:first-child {
+  fill: #fff6e3;
+}
+.hero .rays {
+  color: #7c1d34;
+  width: 4.7%;
+  left: 47%;
+}
+[data-theme] .hero .black {
+  background: #6a1930;
+  color: #ffedd5;
+}
+.hero .build {
+  color: #58152a;
+  box-shadow: inset 0 0 0 1.6px #74273cbd;
+  background: #fff8ee14;
+}
+[data-theme] .hero :focus-visible {
+  outline-color: var(--wine);
+}
+.title {
+  margin: 16px 0 24px;
+}
+@media (min-width: 1200px) {
+  .hero {
+    height: min(32vw, 505px);
+  }
+  .hero h1 {
+    font-size: min(6.5vw, 103px);
+  }
+  .hero .food {
+    max-width: 54%;
+  }
+  .photo {
+    padding: 42px 3% 3px;
+  }
+  .copy {
+    padding: 17px 20px 21px;
+  }
+}
+@media (min-width: 1201px) {
+  header {
+    --spacing: min(1.7vw, 27px);
+    gap: var(--spacing);
+  }
+  header #favorites {
+    flex: none;
+  }
+  header .brand {
+    margin-right: clamp(0px, 1vw, 17px);
+  }
+  header sushi-theme {
+    margin-right: calc(8px - var(--spacing));
+  }
+  header #bag {
+    margin-left: calc(8px - var(--spacing));
+  }
+}
+@media (min-width: 1201px) and (max-width: 1410px) {
+  header {
+    --spacing: 1.28vw;
+  }
+  header .brand {
+    margin-right: 0;
+  }
+}
+@media (min-width: 1191px) and (max-width: 1340px) {
+  header .brand {
+    font-size: 21px;
+    gap: 8px;
+    margin-right: 0;
+  }
+  header .brand img {
+    width: 70px;
+  }
+  header .phone {
+    font-size: 16px;
+  }
+  header #bag {
+    padding: 0 12px 0 15px;
+  }
+}
+@media (max-width: 1190px) {
+  header .brand,
+  .welcome .brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+  header .brand img,
+  .welcome .brand img {
+    width: 74px;
+  }
+  header .brand small,
+  .welcome .brand small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: 72px;
+    margin-bottom: 20px;
+  }
+  header .brand,
+  .welcome .brand {
+    gap: 9px;
+    font-size: 18px;
+  }
+  header .brand small,
+  .welcome .brand small {
+    font-size: 12px;
+  }
+  header .brand img,
+  .welcome .brand img {
+    width: 65px;
+  }
+  .hero::before {
+    width: 65%;
+    left: 61%;
+    top: 81%;
+    box-shadow:
+      0 0 0 7px #781f3008,
+      0 0 0 8px #7f233a72,
+      0 0 0 15px #63172809,
+      0 0 0 16px #7f233a45;
+  }
+  .hero::after {
+    background-size: 190% 64%;
+    background-position: 78% bottom;
+  }
+  .hero .food {
+    filter: drop-shadow(-3px 7px 7px #1c080757);
+  }
+  .hero .rays {
+    left: 15%;
+    width: 9%;
+  }
+  .title {
+    margin: 12px 0 16px;
+  }
+}
+@media (max-width: 425px) {
+  header .brand img,
+  .welcome .brand img {
+    width: 60px;
+  }
+  header .brand,
+  .welcome .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 380px) {
+  header .entry span {
+    display: none;
+  }
+  header .entry {
+    width: 32px;
+  }
+}
+
 @media screen {
   html[data-theme='dark'] {
     color-scheme: dark;
-    --paper: #141416;
-    --ink: #fff8ee;
-    --pink: #ff9274;
-    --sage: #37462e;
-    --grey: #29292c;
-    --muted: #bcb8b5;
-    --line: #39383b;
-    --card: #212124;
-    --forest: #c7e891;
-    --dark-type: #211713;
-    --peach: #ffb19a;
-    --rosewood: #4d2d29;
-    --lift: #373639;
-    --frost: #19191c;
+    --paper: #190f12;
+    --ink: #ffeed6;
+    --grey: #302125;
+    --card: #291b1f;
+    --pink: #f4d8b6;
+    --sage: #723044;
+    --forest: #f4d8b6;
+    --line: #4a3237;
+    --muted: #cbb6ab;
+    --peach: #ffe6c6;
+    --rosewood: #662337;
+    --lift: #58313c;
+    --frost: #1c1215;
+    --action: var(--sand);
+    --on-action: #471422;
+    --action-hover: #ffe6c6;
+    --hover: #493038;
+    --hint: #cebbb0;
+    --tile: #42292b;
+    --active: #812c40;
+    --dock: #27171bf7;
+    --border: #fbe0bf10;
+    --dish-shadow: #0006;
+    --field-line: #594149;
   }
-  [data-theme='dark'] ::selection {
-    color: var(--dark-type);
-    background: var(--peach);
+  html[data-theme='light'] {
+    color-scheme: light;
+    --paper: #fff9f1;
+    --ink: #381820;
+    --grey: #f4e8db;
+    --card: #fffefd;
+    --pink: #edc9b9;
+    --sage: #f2ddc7;
+    --forest: #77203a;
+    --line: #e6d6c7;
+    --muted: #715958;
+    --peach: #762039;
+    --rosewood: #f5dfd4;
+    --lift: #fff;
+    --frost: #f6eee7;
+    --action: #731c34;
+    --on-action: #fff1dc;
+    --action-hover: #912d49;
+    --hover: #f1ddce;
+    --hint: #795e58;
+    --tile: #fff8ed;
+    --active: #721e34;
+    --dock: #fffaf4f5;
+    --border: #6b223423;
+    --dish-shadow: #3a241723;
+    --field-line: #e4d4c6;
   }
-  [data-theme='dark'] :focus-visible {
+  [data-theme] ::selection {
+    color: var(--cream);
+    background: var(--wine);
+  }
+  [data-theme] :focus-visible {
     outline-color: var(--forest);
   }
-  [data-theme='dark'] .brand img {
-    filter: drop-shadow(0 1px 3px #0005);
+  [data-theme] .black,
+  [data-theme] .pink,
+  [data-theme] .step {
+    background: var(--action);
+    color: var(--on-action);
   }
-  [data-theme='dark'] .black,
-  [data-theme='dark'] .pink,
-  [data-theme='dark'] .step {
-    background: var(--pink);
-    color: var(--dark-type);
+  [data-theme] #dock {
+    border-color: var(--border);
+    box-shadow: 0 10px 24px #2c0f1a33;
   }
-  [data-theme='dark'] #bag b {
-    background: #2c1e1a;
-    color: var(--peach);
+  [data-theme] #dock strong {
+    color: var(--on-action);
   }
-  [data-theme='dark'] #dock {
-    border-color: #ffb9a6;
-    box-shadow: 0 10px 24px #0006;
-  }
-  [data-theme='dark'] #dock strong {
-    color: #452018;
-  }
-  [data-theme='dark'] .hero,
-  [data-theme='dark'] .welcome {
-    background:
-      radial-gradient(ellipse 52% 108% at 75% 48%, #9a402d 0%, #622725 46%, transparent 85%),
-      linear-gradient(112deg, #441f24, #32191e 55%, #522426);
-    box-shadow: inset 0 0 0 1px #ffae8b1a;
-  }
-  [data-theme='dark'] .hero::before {
-    content: '';
-    pointer-events: none;
-    position: absolute;
-    z-index: -3;
-    width: 39%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    top: 50%;
-    left: 73%;
-    transform: translate(-50%, -50%);
-    background: linear-gradient(160deg, #fc8f5e 0%, #d44e32 42%, #9b3429 75%, #521d21);
-    box-shadow:
-      0 0 0 1px #ffb38961,
-      0 0 0 16px #fc805009,
-      0 0 0 17px #ffab8347,
-      0 0 0 34px #ff734708,
-      0 0 0 35px #ffab8329;
-  }
-  [data-theme='dark'] .hero::after {
-    content: '';
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background: url(night-waves.svg) center bottom / 100% 100% no-repeat;
-  }
-  [data-theme='dark'] .hero .food {
-    filter: drop-shadow(-3px 14px 14px #1c080757);
-  }
-  [data-theme='dark'] .sun {
-    color: #2c1a17;
-  }
-  [data-theme='dark'] .sun path:first-child {
-    fill: #ffac7e;
-  }
-  [data-theme='dark'] .rays {
-    color: #ffb28f;
-  }
-  [data-theme='dark'] .hero p {
-    color: #ffe0d3;
-  }
-  [data-theme='dark'] .build {
-    color: #fff3ec;
-    box-shadow: inset 0 0 0 1.5px #ffbda9a6;
-    background: #351a2059;
-  }
-  [data-theme='dark'] nav .active {
-    background: var(--forest);
-    color: #192112;
+  [data-theme] nav button.active {
+    background: var(--active);
+    color: #fff0d8;
+    box-shadow: inset 0 0 0 1px #cc8e7d6e;
   }
   [data-theme='dark'] nav button:not(.active) {
-    color: #edeae6;
+    color: #f0dfcf;
   }
-  [data-theme='dark'] .set-invite {
-    color: #e1f4bd;
+  [data-theme] .set-invite {
+    color: var(--ink);
   }
-  [data-theme='dark'] label,
-  [data-theme='dark'] .copy p,
-  [data-theme='dark'] .muted,
-  [data-theme='dark'] .pick small,
-  [data-theme='dark'] .builder-bottom small {
+  [data-theme] label,
+  [data-theme] .copy p,
+  [data-theme] .muted,
+  [data-theme] .pick small,
+  [data-theme] .builder-bottom small {
     color: var(--muted);
   }
-  [data-theme='dark'] ::placeholder {
-    color: #a7a4a4;
+  [data-theme] ::placeholder {
+    color: var(--hint);
     opacity: 1;
   }
-  [data-theme='dark'] article {
-    background: radial-gradient(ellipse 90% 50% at 50% 30%, #302e2e, transparent 90%), var(--card);
-    box-shadow: inset 0 0 0 1px #ffffff08;
+  [data-theme] article {
+    background: radial-gradient(ellipse 99% 54% at 50% 27%, var(--tile), transparent 83%), var(--card);
+    box-shadow: inset 0 0 0 1px var(--border);
   }
-  [data-theme='dark'] .dish-image {
-    filter: drop-shadow(0 7px 5px #0006);
+  [data-theme] .dish-image {
+    filter: drop-shadow(0 7px 5px var(--dish-shadow));
+  }
+  [data-theme] .fav {
+    color: var(--hint);
+    background: transparent;
   }
   [data-theme='dark'] .fav {
-    color: #e7ded7;
-    background: #ffffff0b;
+    color: #e8cdb5;
   }
-  [data-theme='dark'] .round.on {
-    background: var(--rosewood);
-    color: var(--pink);
+  [data-theme] .round.on {
+    background: #852f42;
+    color: #fff0dd;
   }
-  [data-theme='dark'] .tag {
-    background: var(--rosewood);
-    color: var(--peach);
+  [data-theme] .tag {
+    background: #712739;
+    color: #ffdfbd;
   }
-  [data-theme='dark'] .dot {
-    background: var(--pink);
+  [data-theme] .dot {
+    background: var(--forest);
   }
-  [data-theme='dark'] footer {
+  [data-theme] footer {
     border-color: var(--line);
   }
-  [data-theme='dark'] dialog {
+  [data-theme='light'] :is(.footer-logo, .login) img {
+    content: url(mark-wine.svg);
+  }
+  [data-theme='dark'] .login img {
+    content: url(mark.svg?v=2);
+  }
+  [data-theme] dialog {
     background: var(--card);
     color: var(--ink);
     box-shadow:
-      0 26px 88px #0008,
-      inset 0 0 0 1px #ffffff0f;
+      0 26px 88px #16091260,
+      inset 0 0 0 1px var(--border);
   }
-  [data-theme='dark'] dialog::backdrop {
-    background: #050508ac;
+  [data-theme] dialog::backdrop {
+    background: #10050999;
   }
-  [data-theme='dark'] .close {
+  [data-theme] .close {
     background: var(--lift);
   }
-  [data-theme='dark'] .options {
+  [data-theme] .options {
     background: var(--frost);
     color: var(--muted);
   }
-  [data-theme='dark'] .selected {
+  [data-theme] .selected {
     background: var(--lift);
     color: var(--ink);
   }
-  [data-theme='dark'] .build-title {
-    background: var(--rosewood);
+  [data-theme] .build-title {
+    background: var(--wine);
+    color: var(--cream);
   }
-  [data-theme='dark'] .modes .selected {
-    color: var(--dark-type);
-    background: var(--pink);
+  [data-theme] .modes .selected {
+    color: var(--on-action);
+    background: var(--action);
   }
-  [data-theme='dark'] .pick {
-    background: var(--grey);
-  }
-  [data-theme='dark'] .pick + .pick {
-    border-color: var(--line);
-  }
-  [data-theme='dark'] .builder-bottom {
-    background: var(--grey);
-    box-shadow: 0 -4px 20px #0002;
-  }
-  [data-theme='dark'] .builder-tools button:disabled {
-    color: #c99082;
-  }
-  [data-theme='dark'] .picker-top {
-    background: var(--card);
-  }
-  [data-theme='dark'] textarea {
-    border-color: var(--line);
-  }
-  [data-theme='dark'] .rooms i {
-    background: #161617dc;
-  }
-  [data-theme='dark'] .address {
-    background: linear-gradient(142deg, #32422b, #202b22);
-  }
-  [data-theme='dark'] #booking,
-  [data-theme='dark'] .message {
-    background: var(--card);
-  }
-  [data-theme='dark'] #booking :is(input, textarea) {
+  [data-theme] .pick {
     background: var(--frost);
-    border-color: #423f41;
   }
-  [data-theme='dark'] #booking :is(input, textarea):focus {
+  [data-theme] .pick + .pick {
+    border-color: var(--line);
+  }
+  [data-theme] .builder-bottom {
+    background: var(--grey);
+    box-shadow: 0 -4px 20px #0001;
+  }
+  [data-theme] .builder-tools button:disabled {
+    color: var(--muted);
+  }
+  [data-theme] .picker-top {
+    background: var(--card);
+  }
+  [data-theme] textarea {
+    border-color: var(--line);
+  }
+  [data-theme] .rooms i {
+    background: #3d1421dd;
+    color: var(--cream);
+  }
+  [data-theme] .address {
+    background: linear-gradient(142deg, #751f35, #4a1525);
+    color: var(--cream);
+  }
+  [data-theme] #booking,
+  [data-theme] .message {
+    background: var(--card);
+  }
+  [data-theme] #booking :is(input, textarea) {
+    background: var(--frost);
+    border-color: var(--field-line);
+  }
+  [data-theme] #booking :is(input, textarea):focus {
     outline-color: var(--forest);
   }
-  [data-theme='dark'] #booking-hours,
-  [data-theme='dark'] #booking p {
+  [data-theme] #booking-hours,
+  [data-theme] #booking p {
     color: var(--muted);
   }
-  [data-theme='dark'] .tabbar {
-    background: #1b1b1ef5;
+  [data-theme] .tabbar {
+    background: var(--dock);
     border-color: var(--line);
-    box-shadow: 0 -5px 24px #0003;
+    box-shadow: 0 -5px 24px #26101517;
   }
-  [data-theme='dark'] .tabbar > :is(a, button) {
+  [data-theme] .tabbar > :is(a, button) {
     color: var(--muted);
   }
-  [data-theme='dark'] .tabbar [aria-current] {
-    color: var(--forest);
-  }
-  [data-theme='dark'] .tabbar button:has(b:not([hidden])) {
+  [data-theme] .tabbar [aria-current] {
     color: var(--peach);
   }
-  [data-theme='dark'] .tabbar button:has(b:not([hidden])) i {
-    color: var(--dark-type);
+  [data-theme] .tabbar [aria-current] i {
+    background: #7c2d3e;
+    color: #ffe0b9;
   }
-  [data-theme='dark'] .tabbar b {
-    background: var(--dark-type);
-    color: var(--ink);
+  [data-theme] .tabbar button:has(b:not([hidden])) {
+    color: var(--peach);
   }
-  @media (max-width: 760px) {
-    [data-theme='dark'] .hero {
-      background:
-        radial-gradient(ellipse 90% 62% at 63% 78%, #a2422c, transparent 72%),
-        linear-gradient(133deg, #492226, #35191f 55%, #602723);
-    }
-    [data-theme='dark'] .hero::before {
-      width: 67%;
-      left: 62%;
-      top: 82%;
-    }
-    [data-theme='dark'] .hero::after {
-      background-size: 190% 64%;
-      background-position: 78% bottom;
-    }
-    [data-theme='dark'] .hero .food {
-      filter: drop-shadow(-3px 7px 7px #1c080757);
-    }
+  [data-theme] .tabbar button:has(b:not([hidden])) i {
+    background: var(--sand);
+    color: var(--wine);
+  }
+  [data-theme] .tabbar b {
+    background: var(--wine);
+    color: var(--cream);
   }
   @media (hover: hover) {
-    [data-theme='dark'] .black:hover,
-    [data-theme='dark'] .step:hover,
-    [data-theme='dark'] .plus:hover {
-      background: var(--peach);
+    [data-theme] .black:hover,
+    [data-theme] .step:hover,
+    [data-theme] .plus:hover {
+      background: var(--action-hover);
     }
-    [data-theme='dark'] .build:hover {
-      background: #fff8ee;
-      color: var(--dark-type);
+    [data-theme] .hero .black:hover {
+      background: #882846;
     }
-    [data-theme='dark'] .round:not(.plus):hover,
-    [data-theme='dark'] nav button:not(.active):hover,
-    [data-theme='dark'] .pick:hover,
-    [data-theme='dark'] .options button:not(.selected):hover {
-      background: #413532;
+    [data-theme] .hero .build:hover {
+      background: #fff5e3;
+      color: var(--wine);
+    }
+    [data-theme] .round:not(.plus):hover,
+    [data-theme] nav button:not(.active):hover,
+    [data-theme] .pick:hover,
+    [data-theme] .options button:not(.selected):hover {
+      background: var(--hover);
       color: var(--peach);
     }
-    [data-theme='dark']
-      :is(
-        .entry,
-        .try-order,
-        header .visit,
-        .address a,
-        .return,
-        .edit-request,
-        .builder-tools button,
-        .picker-top button
-      ):hover {
+    [data-theme] :is(.try-order, .return, .edit-request, .builder-tools button, .picker-top button):hover {
       color: var(--peach);
     }
-    [data-theme='dark'] .rooms button:hover i {
-      color: var(--dark-type);
+    [data-theme] header :is(.entry, .visit, .userlink, .phone):hover,
+    [data-theme] .address a:hover {
+      color: #f0c89c;
+    }
+    [data-theme] header :is(sushi-theme button, #favorites):hover {
+      background: #ffffff24;
+      color: var(--cream);
+    }
+    [data-theme] header #bag:hover {
+      background: #fff0d8;
+    }
+    [data-theme] .rooms button:hover i {
+      background: var(--wine);
+      color: var(--cream);
     }
   }
 }

@@ -37,7 +37,7 @@ async function derive(master, salt) {
   )
 }
 async function openFile(master, file) {
-  const result = await fetch('demo/' + file + '.enc?v=3')
+  const result = await fetch('demo/' + file + '.enc?v=4')
   if (!result.ok) throw Error('Файл недоступен. Обновите страницу через минуту.')
   const bytes = new Uint8Array(await result.arrayBuffer())
   return crypto.subtle.decrypt(

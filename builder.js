@@ -45,7 +45,7 @@
       .join('')
     const people = ids.length / 2
     show(
-      `<div class="build-title"><img src="mark.svg" alt=""><h2>Свой сет</h2></div>
+      `<div class="build-title"><img src="mark.svg?v=2" alt=""><h2>Свой сет</h2></div>
      <div class="builder-body">
       <div class="guests"><strong>Сколько вас?</strong>
        <div class="options" role="group" aria-label="Число гостей">${[1, 2, 3, 4].map((n) => `<button data-guests="${n}" aria-pressed="${people === n}" class="${people === n ? 'selected' : ''}">${n}</button>`).join('')}</div>

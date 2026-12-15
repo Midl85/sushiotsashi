@@ -17,7 +17,7 @@ body:has(.gate) {
   box-shadow: 0 10px 40px #34241509;
 }
 .welcome {
-  background: var(--pink);
+  background: radial-gradient(ellipse at 68% 52%, #9d394d, var(--wine) 78%);
   padding: 36px 8%;
   position: relative;
   overflow: hidden;
@@ -41,7 +41,7 @@ body:has(.gate) {
   gap: 40px;
 }
 .signin .return-link {
-  color: #5d5c56;
+  color: var(--muted);
   font-size: 15px;
   text-underline-offset: 4px;
   text-decoration: underline;
@@ -49,7 +49,8 @@ body:has(.gate) {
 }
 .signin .testbadge {
   display: inline-block;
-  background: #dce8c8;
+  background: var(--sage);
+  color: var(--forest);
   padding: 7px 13px;
   border-radius: 22px;
   font-size: 14px;
@@ -65,7 +66,7 @@ body:has(.gate) {
 }
 .signin p {
   line-height: 1.46;
-  color: #575650;
+  color: var(--muted);
 }
 .signin label {
   display: block;
@@ -85,7 +86,7 @@ body:has(.gate) {
   gap: 6px;
 }
 .key-field:focus-within {
-  box-shadow: 0 0 0 2px #809655;
+  box-shadow: 0 0 0 2px var(--forest);
 }
 .key-field input {
   width: 100%;
@@ -95,7 +96,7 @@ body:has(.gate) {
 }
 .key-field button {
   font-size: 14px;
-  color: #496333;
+  color: var(--forest);
   font-weight: 600;
 }
 #enter button.black {
