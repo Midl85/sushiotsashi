@@ -590,3 +590,67 @@
     width: 40px;
   }
 }
+
+@media screen {
+  [data-theme='dark'] .roll-play {
+    --ink: #22181a;
+    color: var(--ink);
+    background: #d2ed91;
+  }
+  [data-theme='dark'] #roll-game {
+    background: #262333;
+  }
+  [data-theme='dark'] .roll-world {
+    background:
+      radial-gradient(circle at 22% 17%, #ffe1a3 0 2.5%, #ffc4922e 2.65%, transparent 10%),
+      radial-gradient(circle, #fff5cdad 1px, transparent 1.5px) 5px 8px / 83px 113px,
+      radial-gradient(circle, #ffe2cc73 1px, transparent 1.5px) 28px 30px / 131px 67px,
+      linear-gradient(#1b2138, #472b49 52%, #a6534b 85%);
+  }
+  [data-theme='dark'] .roll-world::before {
+    filter: brightness(0.62) saturate(0.86);
+  }
+  [data-theme='dark'] .roll-clouds {
+    opacity: 0.18;
+  }
+  [data-theme='dark'] #roll-game h2 {
+    color: #ffd9ab;
+    text-shadow: 0 0.077em #a64033;
+  }
+  [data-theme='dark'] .roll-hud > * {
+    background: #131626e6;
+    color: #ffefe0;
+  }
+  [data-theme='dark'] .roll-hud button:hover,
+  [data-theme='dark'] .roll-hud .roll-audio[aria-pressed='true'] {
+    color: var(--forest);
+    background: #303b30;
+  }
+  [data-theme='dark'] .roll-guide {
+    color: #fff3dc;
+    text-shadow: 0 2px 6px #231728;
+  }
+  [data-theme='dark'] .roll-start {
+    background: var(--forest);
+    color: #182113;
+  }
+  [data-theme='dark'] .roll-menu {
+    background: #211c2c;
+    color: #fff4ea;
+  }
+  [data-theme='dark'] .roll-menu:hover {
+    background: #362c43;
+  }
+  [data-theme='dark'] .roll-start:hover {
+    background: #def698;
+  }
+  [data-theme='dark'] .roll-start svg {
+    color: inherit;
+  }
+  [data-theme='dark'] .roll-progress {
+    background: var(--pink);
+  }
+  [data-theme='dark'] .roll-pop {
+    -webkit-text-stroke-color: #211b2a;
+  }
+}

@@ -61,7 +61,7 @@ if (mode === 'restore') {
   const api = (await read('server/api.js')).replace('export async function handle', 'async function handle')
   const schema = await read('drizzle/0000_restaurant.sql')
   const crm = await read('drizzle/0001_customers.sql')
-  const style = (await pub('order.css')) + '\n' + (await pub('crm.css'))
+  const style = (await Promise.all(['order.css', 'crm.css', 'office-theme.css'].map(pub))).join('\n')
   const app = { html, style, schema, crm, api, scripts }
   await seal('demo/office.enc', Buffer.from(JSON.stringify(app)))
   const zip = execFileSync('git', ['-C', source, 'archive', '--format=zip', 'HEAD'], {

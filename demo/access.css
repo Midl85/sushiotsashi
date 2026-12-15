@@ -223,3 +223,24 @@ body:has(.gate) {
     font-size: 24px;
   }
 }
+
+@media screen {
+  [data-theme='dark'] .gate {
+    background: var(--card);
+    box-shadow: 0 12px 50px #0004;
+  }
+  [data-theme='dark'] .signin :is(p, .return-link) {
+    color: var(--muted);
+  }
+  [data-theme='dark'] .signin .testbadge {
+    background: var(--sage);
+    color: var(--forest);
+  }
+  [data-theme='dark'] .key-field button {
+    color: var(--forest);
+  }
+  [data-theme='dark'] #issue,
+  [data-theme='dark'] #private-tools .leave {
+    color: var(--peach);
+  }
+}

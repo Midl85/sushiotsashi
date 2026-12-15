@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="tide">
+      <stop stop-color="#ffac85" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#ff9271" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffb982" stop-opacity=".67"/>
+    </linearGradient>
+    <path id="curve" d="M0 416C254 312 316 516 555 363S877 463 1210 174"/>
+    <g id="lines">
+      <use href="#curve"/>
+      <use href="#curve" y="9"/>
+      <use href="#curve" y="18"/>
+      <use href="#curve" y="27"/>
+    </g>
+  </defs>
+  <g stroke="url(#tide)" stroke-width=".85">
+    <use href="#lines"/>
+    <use href="#lines" y="36"/>
+    <use href="#lines" y="72"/>
+    <use href="#lines" y="108"/>
+    <use href="#lines" y="144"/>
+    <use href="#lines" y="180"/>
+    <use href="#lines" y="216"/>
+  </g>
+</svg>
