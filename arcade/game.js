@@ -1,14 +1,45 @@
-import { chef, foodArt, icon, roll } from './art.js'
+import { chef, singer, pieceArt, icon, pieceIcon } from './art.js?v=2'
 
 const seconds = 30
-const recordKey = 'sushiotsashi:roll-rain:best'
+const heroKey = 'sushiotsashi:roll-rain:hero'
+const heroes = {
+  sasha: {
+    name: 'Саша',
+    label: 'Ловит роллы',
+    play: 'Играть за Сашу',
+    art: chef,
+    pieces: ['salmon-roll', 'maki-roll', 'gold-roll'],
+    result: 'Съедено роллов',
+    record: 'sushiotsashi:roll-rain:best',
+  },
+  kristina: {
+    name: 'Кристина',
+    label: 'Ловит ноты',
+    play: 'Играть за Кристину',
+    art: singer,
+    pieces: ['pink-note', 'blue-note', 'gold-note'],
+    result: 'Поймано нот',
+    record: 'sushiotsashi:note-rain:best',
+  },
+}
+// Each catch advances one step. Gold notes add a second, higher voice.
+const melody = [0, 4, 7, 9, 7, 12, 9, 7, 4, 2, 4, 7, 9, 4, 2, 0]
+const pitch = (step) => 392 * Math.pow(2, step / 12)
+
+function heroCard([id, hero]) {
+  return `<button class="hero-card" data-choice="${id}" type="button" aria-pressed="false">
+    <span class="hero-portrait">${hero.art}</span>
+    <span class="hero-caption"><b>${hero.name}</b><span>${pieceIcon(hero.pieces[0])}${hero.label}</span></span>
+    <span class="hero-check">${icon('check')}</span>
+  </button>`
+}
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x))
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let game
 
-export function openGame() {
+export function openGame(hero) {
   game ??= createGame()
-  game.open()
+  game.open(hero)
 }
 
 function createGame() {
@@ -17,28 +48,30 @@ function createGame() {
   box.setAttribute('aria-label', 'Роллопад')
   box.innerHTML = `
     <div class="roll-world">
-      ${foodArt}
+      ${pieceArt}
       <div class="roll-clouds"></div>
-      <div class="roll-field" tabindex="-1" aria-label="Лови роллы. Двигайся пальцем, мышью или стрелками.">
-        <div class="roll-player">${chef}</div>
+      <div class="stage-lights" aria-hidden="true"></div>
+      <div class="roll-field" tabindex="-1">
+        <div class="roll-player"></div>
         <div class="falling" aria-hidden="true"></div>
       </div>
       <div class="roll-panel">
         <h2>Роллопад</h2>
-        <p class="roll-help"></p>
-        <div class="roll-values" aria-live="polite">
-          <span>${roll('salmon')}+10</span>
-          <span>${roll('gold')}+30</span>
+        <p class="roll-help" id="roll-help"></p>
+        <div class="hero-picker" role="group" aria-labelledby="roll-help">
+          ${Object.entries(heroes).map(heroCard).join('')}
         </div>
+        <div class="roll-values" aria-live="polite"></div>
         <div class="roll-controls">
           <button class="roll-start"></button>
           <a class="roll-menu" href="#catalog">К меню</a>
         </div>
+        <button class="roll-switch">Сменить героя</button>
         <p class="roll-guide">${icon('steer')} <span></span></p>
       </div>
       <div class="roll-hud">
-        <span class="roll-best">${icon('crown')} Рекорд <b></b></span>
-        <span class="roll-score">${roll('salmon')}<b aria-label="Очки"></b></span>
+        <span class="roll-best" aria-live="polite">${icon('crown')} Рекорд <b></b></span>
+        <span class="roll-score"><b aria-label="Очки"></b></span>
         <span class="roll-time">${icon('clock')}<b></b></span>
         <button class="roll-audio" aria-label="Звук" aria-pressed="false">${icon('silent')}</button>
         <button class="roll-pause" aria-label="Пауза">${icon('pause')}</button>
@@ -50,7 +83,12 @@ function createGame() {
   const find = (selector) => box.querySelector(selector)
   const field = find('.roll-field')
   const player = find('.roll-player')
-  const eyes = find('.chef-gaze')
+  const picker = find('.hero-picker')
+  const changeHero = find('.roll-switch')
+  const values = find('.roll-values')
+  const cards = [...picker.querySelectorAll('button')]
+  let hero, eyes
+  const isSinger = () => hero === heroes.kristina
   const layer = find('.falling')
   const scoreLabel = find('.roll-score b')
   const timer = find('.roll-time b')
@@ -62,27 +100,29 @@ function createGame() {
 
   const keys = new Set()
   const pieces = []
-  let width, height, size, mouthY, radius, pieceSize
-  let frame, lastTime, elapsed, nextDrop, score, eaten, remainingBite
+  let width, height, size, catchY, radius, pieceSize
+  let frame, lastTime, elapsed, nextDrop, score, caught, reaction
   let x, target, previousLane, count
-  let best = 0
-  const readBest = () => Math.max(best, Number(readState(recordKey, 0)) || 0)
+  // Keep the two records separate even when local storage is unavailable.
+  const records = new Map()
+  const readBest = () => Math.max(records.get(hero) || 0, Number(readState(hero.record, 0)) || 0)
   let sound,
     enabled = false
 
-  function chime(hz, delay = 0) {
+  function chime(hz, delay = 0, musical = false) {
     if (!enabled) return
     const tone = sound.createOscillator()
     const envelope = sound.createGain()
     const at = sound.currentTime + delay
     tone.frequency.setValueAtTime(hz, at)
-    tone.frequency.exponentialRampToValueAtTime(hz * 1.32, at + 0.085)
+    const duration = musical ? 0.58 : 0.19
+    if (!musical) tone.frequency.exponentialRampToValueAtTime(hz * 1.32, at + 0.085)
     envelope.gain.setValueAtTime(0, at)
     envelope.gain.linearRampToValueAtTime(0.08, at + 0.008)
-    envelope.gain.exponentialRampToValueAtTime(0.0001, at + 0.19)
+    envelope.gain.exponentialRampToValueAtTime(0.0001, at + duration)
     tone.connect(envelope).connect(sound.destination)
     tone.start(at)
-    tone.stop(at + 0.2)
+    tone.stop(at + duration + 0.01)
   }
   audio.hidden = !(window.AudioContext || window.webkitAudioContext)
   audio.onclick = () => {
@@ -92,9 +132,50 @@ function createGame() {
     audio.innerHTML = icon(enabled ? 'sound' : 'silent')
     if (enabled) {
       sound.resume()
-      chime(700)
+      if (isSinger()) chime(pitch(7), 0, true)
+      else chime(700)
     }
   }
+
+  function selectHero(id) {
+    hero = heroes[id]
+    box.dataset.hero = id
+    for (const card of cards) card.setAttribute('aria-pressed', String(card.dataset.choice === id))
+    player.innerHTML = hero.art
+    eyes = player.querySelector('.avatar-gaze')
+    field.setAttribute(
+      'aria-label',
+      hero.name + ' ' + hero.label.toLowerCase() + '. Управляй пальцем, мышью или стрелками.',
+    )
+    const [regular, , bonus] = hero.pieces
+    find('.roll-score svg')?.remove()
+    scoreLabel.insertAdjacentHTML('beforebegin', pieceIcon(regular))
+    find('.roll-best b').textContent = readBest()
+    values.innerHTML = `<span>${pieceIcon(regular)}+10</span>
+      <span>${pieceIcon(bonus)}+30</span>
+      <span>${icon('clock')}${seconds} с</span>`
+    start.innerHTML = icon('play') + hero.play
+  }
+
+  for (const card of cards) {
+    card.onclick = () => {
+      const id = card.dataset.choice
+      if (box.dataset.hero === id) return
+      selectHero(id)
+      persist(heroKey, id)
+      if (location.hash.startsWith('#game/')) history.replaceState(null, '', '#game/' + id)
+      if (isSinger()) chime(pitch(4), 0, true)
+      else chime(540)
+    }
+  }
+  box.addEventListener('keydown', (e) => {
+    if (box.dataset.state !== 'intro') return
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    const next = cards.find((card) => card.dataset.choice !== box.dataset.hero)
+    next.focus({ preventScroll: true })
+    next.click()
+  })
 
   function showState(state) {
     cancelAnimationFrame(frame)
@@ -103,20 +184,24 @@ function createGame() {
     const playing = state === 'play'
     const paused = state === 'pause'
     const result = state === 'end'
+    picker.hidden = state !== 'intro'
+    changeHero.hidden = !paused && !result
+    field.hidden = state === 'intro'
     find('.roll-panel').hidden = playing
     pause.hidden = !playing
     find('.roll-score').hidden = !playing
     find('.roll-time').hidden = !playing
     find('.roll-best').hidden = playing
-    find('.roll-best b').textContent = best
-    start.innerHTML = result ? icon('again') + 'Ещё раз' : icon('play') + (paused ? 'Продолжить' : 'Начать игру')
+    find('.roll-best b').textContent = readBest()
+    if (result) start.innerHTML = icon('again') + 'Ещё раз'
+    if (paused) start.innerHTML = icon('play') + 'Продолжить'
     menu.hidden = !result
     if (!playing) {
       find('.roll-guide span').textContent = matchMedia('(pointer:coarse)').matches
         ? 'Води пальцем по экрану'
         : 'Управляй мышью или стрелками'
       layer.replaceChildren()
-      player.classList.remove('chewing', 'hungry')
+      player.classList.remove('roll-caught', 'roll-ready')
       eyes.style.transform = ''
       if (!paused) pieces.length = 0
       player.style.transform = ''
@@ -128,21 +213,28 @@ function createGame() {
     }
   }
 
-  function open() {
-    if (box.open) return
-    best = readBest()
+  function intro(id) {
     find('h2').textContent = 'Роллопад'
-    find('.roll-help').textContent = 'Накорми Сашу роллами за 30 секунд'
-    box.showModal()
+    find('.roll-help').textContent = 'Выбери героя'
+    selectHero(id === 'kristina' ? 'kristina' : 'sasha')
     showState('intro')
+  }
+
+  function open(id) {
+    if (box.open) {
+      if (id && box.dataset.state === 'intro') intro(id)
+      return
+    }
+    box.showModal()
+    intro(id ?? readState(heroKey, 'sasha'))
   }
 
   function measure() {
     width = field.clientWidth
     height = field.clientHeight
     size = player.offsetWidth
-    // SVG mouth centre (100,139) in the 200 x 200 chef drawing.
-    mouthY = height - size * 0.305
+    // Anchor collisions to the chef's mouth or the singer's raised microphone.
+    catchY = height - size * (isSinger() ? 0.265 : 0.305)
     pieceSize = size * 0.51
     radius = size * 0.27
     field.style.setProperty('--maki', pieceSize + 'px')
@@ -183,24 +275,31 @@ function createGame() {
       lane = clamp(lane, previousLane - 0.52, previousLane + 0.52)
     }
     previousLane = lane
-    const kind = ++count % 6 === 0 ? 'gold' : count % 2 ? 'salmon' : 'maki'
+    const gold = ++count % 6 === 0
+    const kind = hero.pieces[gold ? 2 : count % 2 ? 0 : 1]
     const node = document.createElement('div')
-    node.className = 'roll-piece ' + kind
-    node.innerHTML = roll(kind)
+    node.className = 'roll-piece ' + (gold ? 'gold' : kind)
+    node.innerHTML = pieceIcon(kind)
     layer.append(node)
     const speed = elapsed / seconds
-    pieces.push({ lane, node, gold: kind === 'gold', born: elapsed, travel, spin: Math.random() > 0.5 ? 1 : -1 })
+    pieces.push({ lane, node, gold, born: elapsed, travel, spin: Math.random() > 0.5 ? 1 : -1 })
     nextDrop = elapsed + 0.84 - speed * 0.39
   }
 
-  function bite(piece) {
+  function collect(piece) {
     const value = piece.gold ? 30 : 10
     score += value
-    eaten++
+    caught++
     scoreLabel.textContent = score
-    remainingBite = 0.2
-    chime(piece.gold ? 880 : 420 + (eaten % 3) * 78)
-    if (piece.gold) chime(1180, 0.075)
+    reaction = isSinger() ? 0.31 : 0.2
+    if (isSinger()) {
+      const step = melody[(caught - 1) % melody.length]
+      chime(pitch(step), 0, true)
+      if (piece.gold) chime(pitch(step + 7), 0.075, true)
+    } else {
+      chime(piece.gold ? 880 : 420 + (caught % 3) * 78)
+      if (piece.gold) chime(1180, 0.075)
+    }
     const bubble = document.createElement('span')
     bubble.className = 'roll-pop'
     bubble.textContent = '+' + value
@@ -219,7 +318,7 @@ function createGame() {
     elapsed += dt
     lastTime = now
     if (elapsed >= seconds) return finish()
-    remainingBite -= dt
+    reaction -= dt
     const left = keys.has('ArrowLeft') || keys.has('KeyA')
     const right = keys.has('ArrowRight') || keys.has('KeyD')
     if (left || right) target = limit(x + (Number(right) - Number(left)) * dt * 1.13)
@@ -227,21 +326,21 @@ function createGame() {
     drawPlayer()
     const travel = 2.05 - (elapsed / seconds) * 0.88
     if (elapsed >= nextDrop && elapsed + travel < seconds) spawn(travel)
-    let hungry = false
+    let ready = false
     for (let i = pieces.length - 1; i >= 0; i--) {
       const item = pieces[i]
       const t = (elapsed - item.born) / item.travel
       const px = limit(item.lane) * width
-      // Constant downward acceleration, with travel normalised to the mouth.
-      const py = (mouthY + pieceSize * 0.5) * (0.38 * t + 0.62 * t * t) - pieceSize * 0.5
+      // Constant downward acceleration, with travel normalised to the catch point.
+      const py = (catchY + pieceSize * 0.5) * (0.38 * t + 0.62 * t * t) - pieceSize * 0.5
       const near = Math.abs(px - x * width) <= radius
-      const dy = mouthY - py
-      if (near && dy < size * 0.65 && dy > 0) hungry = true
+      const dy = catchY - py
+      if (near && dy < size * 0.65 && dy > 0) ready = true
       if (t >= 1 && t - dt / item.travel < 1 && near) {
-        bite(item)
+        collect(item)
       } else if (py < height + pieceSize) {
         const pull = near && dy > 0 ? clamp(1 - dy / (pieceSize * 0.8), 0, 1) : 0
-        const tilt = reduced.matches ? 0 : (t * 155 - 25) * item.spin
+        const tilt = reduced.matches ? 0 : (isSinger() ? 14 * Math.sin(t * 7) : t * 155 - 25) * item.spin
         item.node.style.transform = `translate3d(${px + (x * width - px) * pull}px,${py}px,0) translate(-50%,-50%) rotate(${tilt}deg) scale(${1 - 0.52 * pull})`
         continue
       }
@@ -250,8 +349,8 @@ function createGame() {
     }
     const look = pieces[0]?.lane ?? x
     eyes.style.transform = 'translateX(' + clamp((look - x) * 24, -4, 4) + 'px)'
-    player.classList.toggle('hungry', hungry)
-    player.classList.toggle('chewing', remainingBite > 0)
+    player.classList.toggle('roll-ready', ready)
+    player.classList.toggle('roll-caught', reaction > 0)
     progress.style.transform = 'scaleX(' + (1 - elapsed / seconds) + ')'
     const timeLabel = Math.ceil(seconds - elapsed) + ' с'
     if (timer.textContent !== timeLabel) timer.textContent = timeLabel
@@ -260,8 +359,9 @@ function createGame() {
 
   function startRound() {
     if (box.dataset.state !== 'pause') {
+      persist(heroKey, box.dataset.hero)
       x = target = 0.5
-      elapsed = eaten = score = count = nextDrop = remainingBite = 0
+      elapsed = caught = score = count = nextDrop = reaction = 0
       scoreLabel.textContent = '0'
       timer.textContent = seconds + ' с'
     } else {
@@ -271,7 +371,8 @@ function createGame() {
     showState('play')
     measure()
     drawPlayer()
-    chime(560)
+    if (isSinger()) chime(pitch(7) / 2, 0, true)
+    else chime(560)
   }
 
   function pauseRound() {
@@ -281,25 +382,21 @@ function createGame() {
     showState('pause')
   }
   function finish() {
-    best = readBest()
-    const high = score > best
+    const high = score > readBest()
     if (high) {
-      best = score
-      persist(recordKey, score)
+      records.set(hero, score)
+      persist(hero.record, score)
     }
     find('h2').textContent = high ? 'Рекорд!' : 'Время!'
-    find('.roll-help').textContent = 'Съедено роллов — ' + eaten
+    find('.roll-help').textContent = hero.result + ' — ' + caught
     showState('end')
-    find('.roll-values').innerHTML = icon('crown') + '<strong>' + score + '</strong> очков'
+    values.innerHTML = icon('crown') + '<strong>' + score + '</strong> очков'
     chime(523)
     chime(659, 0.1)
     chime(784, 0.2)
   }
-  const values = find('.roll-values').innerHTML
-  start.onclick = () => {
-    find('.roll-values').innerHTML = values
-    startRound()
-  }
+  start.onclick = startRound
+  changeHero.onclick = () => intro(box.dataset.hero)
   pause.onclick = pauseRound
   find('.roll-exit').onclick = () => box.close()
   menu.onclick = () => box.close()
@@ -310,8 +407,8 @@ function createGame() {
     cancelAnimationFrame(frame)
     pieces.length = 0
     layer.replaceChildren()
-    find('.roll-values').innerHTML = values
-    if (location.hash === '#game') history.replaceState(null, '', location.pathname + location.search)
+    if (/^#game(?:\/(?:sasha|kristina))?$/.test(location.hash))
+      history.replaceState(null, '', location.pathname + location.search)
   })
   window.addEventListener('blur', pauseRound)
   document.addEventListener('visibilitychange', () => {

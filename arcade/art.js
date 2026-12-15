@@ -1,5 +1,5 @@
 // Original artwork, all in local coordinates so it stays sharp on high-DPI phones.
-export const chef = `<svg class="chef" viewBox="0 0 200 200" aria-hidden="true" fill="#ffcc96" stroke="#201e19" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+export const chef = `<svg class="roll-avatar chef" viewBox="0 0 200 200" aria-hidden="true" fill="#ffcc96" stroke="#201e19" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
  <path fill="#244939" d="M37 206q3-52 63-53t63 53"/>
  <path fill="#fffcf0" d="m60 166 48 44 14-13-41-42z"/>
  <path fill="#fffcf0" d="m139 166-44 44-12-10 38-45z"/>
@@ -15,21 +15,70 @@ export const chef = `<svg class="chef" viewBox="0 0 200 200" aria-hidden="true" 
    <ellipse cx="52" cy="129" rx="14" ry="8"/><ellipse cx="148" cy="129" rx="14" ry="8"/>
  </g>
  <path d="M58 98Q63 93 73 95M142 98Q137 93 127 95" stroke-width="5" fill="none"/>
- <g class="chef-gaze" fill="#201e19" stroke="none">
+ <g class="avatar-gaze" fill="#201e19" stroke="none">
   <ellipse cx="68" cy="110" rx="6" ry="9"/><ellipse cx="132" cy="110" rx="6" ry="9"/>
   <g fill="#fff"><circle cx="70" cy="107" r="2"/><circle cx="134" cy="107" r="2"/></g>
  </g>
- <path class="chef-squint" d="m57 104 17 6-16 5m85-11-17 6 16 5" fill="none"/>
- <g class="chef-mouth">
+ <path class="avatar-squint" d="m57 104 17 6-16 5m85-11-17 6 16 5" fill="none"/>
+ <g class="avatar-mouth">
   <path fill="#512822" d="M70 130Q73 120 100 120T130 130Q130 158 100 158T70 130"/>
   <path fill="#ff7068" d="M80 149Q100 132 120 149Q115 158 100 158T80 149Z" stroke-width="3"/>
   <path fill="white" d="M78 123Q100 117 122 123Q120 129 100 129T78 123" stroke="none"/>
  </g>
- <path class="chef-smile" fill="none" d="M84 136Q100 151 116 136"/>
- <g class="chef-hands"><path d="M26 201Q14 183 30 178Q33 162 47 169Q65 167 60 190L57 201M174 201Q186 183 170 178Q167 162 153 169Q135 167 140 190L143 201"/></g>
+ <path class="avatar-smile" fill="none" d="M84 136Q100 151 116 136"/>
+ <g class="avatar-hands"><path d="M26 201Q14 183 30 178Q33 162 47 169Q65 167 60 190L57 201M174 201Q186 183 170 178Q167 162 153 169Q135 167 140 190L143 201"/></g>
 </svg>`
 
-export const foodArt = `<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+// The same 200 × 200 drawing doubles as a picker portrait and an animated sprite.
+export const singer = `<svg class="roll-avatar singer" viewBox="0 0 200 200" aria-hidden="true" fill="#ffd1a0" stroke="#291921" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#ffe18b" d="M101 6Q26 3 21 86L13 160Q12 180 5 192Q16 203 44 194L157 196Q183 199 195 191Q186 170 183 127L178 74Q171 4 101 6Z"/>
+ <path fill="#f2578a" stroke="none" d="M33 87H166L183 190Q157 206 138 185L56 190Q37 203 19 190Q33 154 33 87Z"/>
+ <path fill="#b5245d" d="M44 111H159L169 190L32 190Z" stroke="none"/>
+ <path fill="#342336" d="M40 204Q43 160 99 155Q151 155 160 206"/>
+ <path d="M80 164Q99 194 120 164Z"/>
+ <path fill="none" stroke="#ffc65f" stroke-width="3" d="M73 166Q98 205 127 166"/>
+ <path fill="#ffdd73" stroke-width="3" d="m99 182 3 5 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1Z"/>
+ <path d="M39 102C10 85 10 137 42 134M161 102C190 85 190 137 158 134"/>
+ <path d="M38 69Q30 92 37 130C41 153 68 171 100 171S158 153 163 130Q171 92 162 69Z"/>
+ <path fill="#ffb483" stroke="none" d="M42 69L155 65L160 98L149 78L141 85L134 75Q101 87 69 83L60 74L54 84L41 95Z"/>
+ <path fill="#ffe18b" d="M23 91C17 39 48 5 99 5C151 4 182 36 178 94Q165 101 158 84L146 64L149 79L135 78L127 57L128 76Q97 73 75 78L77 57L67 80L55 81L56 68L45 88Q37 100 23 91Z"/>
+ <g fill="none" stroke-width="4" stroke="#f6ad54"><path d="M94 61L98 44M133 27Q148 33 155 52M39 65L45 53"/></g>
+ <path d="M61 38L69 32M81 27L92 24M109 24L116 25" stroke="#fff9cd" fill="none" stroke-width="7"/>
+ <g class="locks" fill="#ff649b">
+  <path d="M34 94Q50 112 48 147Q45 173 62 193Q36 194 29 168Q21 144 34 94Z" stroke-width="4"/>
+  <path d="M166 94Q150 112 152 147Q155 173 138 193Q164 194 171 168Q179 144 166 94Z" stroke-width="4"/>
+  <path d="M37 145L39 161M163 145L161 161" fill="none" stroke="#ffb0ca" stroke-width="4"/>
+ </g>
+ <g fill="#ffdc60" stroke-width="3.5">
+  <path d="M30 116L34 126 43 130 34 134 30 144 26 134 17 130 26 126Z"/>
+  <path d="M170 116L174 126 183 130 174 134 170 144 166 134 157 130 166 126Z"/>
+ </g>
+ <g fill="#fa8a87" stroke="none">
+  <ellipse cx="57" cy="127" rx="12" ry="7"/><ellipse cx="143" cy="127" rx="12" ry="7"/>
+ </g>
+ <path d="M57 93Q64 86 76 90M143 93Q136 86 124 90" fill="none" stroke="#8a493b" stroke-width="4.3"/>
+ <g class="avatar-gaze">
+  <path d="M58 103Q67 96 76 104M142 103Q133 96 124 104M58 103L54 99M142 103L146 99" fill="none" stroke-width="4.5"/>
+  <g fill="#291921" stroke="none"><ellipse cx="68" cy="109" rx="8" ry="11"/><ellipse cx="132" cy="109" rx="8" ry="11"/></g>
+  <g fill="white" stroke="none"><circle cx="70" cy="105" r="3"/><circle cx="134" cy="105" r="3"/></g>
+ </g>
+ <path class="avatar-squint" d="M56 110Q66 97 78 110M144 110Q134 97 122 110" fill="none"/>
+ <g class="avatar-mouth">
+  <path fill="#722539" stroke="#901938" stroke-width="5" d="M79 132Q87 125 100 128Q113 125 121 132Q118 152 100 152Q82 152 79 132Z"/>
+  <path d="M84 131Q100 128 116 131Q103 140 84 131" fill="#fffdf3" stroke="none"/>
+  <path d="M88 146Q100 136 112 146Q100 154 88 146" fill="#ff6480" stroke="none"/>
+ </g>
+ <g class="microphone" stroke-width="4.7" transform="rotate(-37 122 155)">
+  <rect x="113" y="152" width="18" height="65" rx="7" fill="#64516c"/>
+  <circle cx="122" cy="153" r="16" fill="#b293bc"/>
+  <path d="M109 143Q124 151 135 143M109 163Q122 154 135 163M115 140Q126 153 115 165M128 140Q119 153 128 165" fill="none" stroke="#58465d" stroke-width="2.7"/>
+  <path d="M115 143L119 141" stroke="#fff" stroke-width="3"/>
+  <rect x="111" y="166" width="22" height="9" rx="4" fill="#ffda68"/>
+  <path d="M135 182Q146 188 135 198L124 201Q104 193 110 185Q107 177 116 177L126 179Q132 174 135 182Z"/>
+ </g>
+</svg>`
+
+export const pieceArt = `<svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs>
   <g id="rice">
    <rect x="11" y="21" width="57" height="53" rx="22" fill="#fffdf4" stroke="#252018" stroke-width="3.7"/>
@@ -59,14 +108,31 @@ export const foodArt = `<svg width="0" height="0" aria-hidden="true" style="posi
     <path d="m39 28 6 12 13 2-10 9 2 13-11-6-12 6 3-13-10-9 13-2Z" fill="#ffb120" stroke="#6b4117" stroke-width="3.3" stroke-linejoin="round"/>
     <use href="#glint" x="14" y="17"/><use href="#glint" x="80" y="58"/>
   </symbol>
+    <symbol id="pink-note" viewBox="0 0 94 82">
+      <path d="M40 11Q43 5 50 9Q57 16 70 21Q87 28 76 47Q67 34 54 35V56C54 78 15 83 12 64C9 50 27 42 40 46Z"
+        fill="#ff699f" stroke="#401839" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M21 59Q24 54 31 54M48 18Q54 23 61 25" fill="none" stroke="#ffe0ec" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <path id="beamed" d="M27 21L78 7Q82 6 82 11V54Q80 66 66 67C49 69 44 53 57 46Q64 42 70 44V29L37 38V62C36 77 9 81 7 67Q5 51 24 52V26Q24 22 27 21Z" stroke-width="4.5" stroke-linejoin="round"/>
+    <path id="gleam" d="M31 27L64 18M15 64Q17 60 22 60M60 56Q61 52 67 52" stroke="white" fill="none" stroke-width="4.3" stroke-linecap="round"/>
+    <symbol id="blue-note" viewBox="0 0 94 82">
+      <use href="#beamed" fill="#7dddff" stroke="#291c48"/>
+      <use href="#gleam"/>
+    </symbol>
+    <symbol id="gold-note" viewBox="0 0 94 82">
+      <use href="#beamed" fill="#ffcf32" stroke="#623317"/>
+      <use href="#gleam"/>
+      <use href="#glint" x="14" y="16"/><use href="#glint" x="87" y="65"/>
+    </symbol>
  </defs>
 </svg>`
 
-export function roll(kind) {
-  return `<svg viewBox="0 0 94 82" aria-hidden="true"><use href="#${kind}-roll"/></svg>`
+export function pieceIcon(kind) {
+  return `<svg viewBox="0 0 94 82" aria-hidden="true"><use href="#${kind}"/></svg>`
 }
 
 const icons = {
+  check: '<path d="M4 13l5 5L20 6" stroke-width="3.6"/>',
   crown: '<path fill="#ffca40" d="m2 6 5 4 5-7 5 7 5-4-3 13H5Z"/><path d="M6 16h12"/>',
   pause: '<path stroke-width="4" d="M8 5v14m8-14v14"/>',
   play: '<path d="M6 4v16l14-8Z" fill="currentColor"/>',

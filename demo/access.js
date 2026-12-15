@@ -212,7 +212,7 @@ async function setup(master, payload) {
     script.textContent = code
     document.body.append(script)
   }
-  import('../arcade/banner.js').catch(() => console.warn('Не удалось загрузить игру'))
+  import('../arcade/banner.js?v=2').catch(() => console.warn('Не удалось загрузить игру'))
 }
 async function enter(code, until = Date.now() + 8 * 3600000) {
   if (button.disabled) return

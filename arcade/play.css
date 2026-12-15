@@ -265,6 +265,7 @@
   min-width: 5.5em;
 }
 .roll-time svg {
+  color: #511c34;
   width: 1.1em;
 }
 .roll-hud .roll-audio {
@@ -311,8 +312,8 @@
 .roll-values {
   display: flex;
   align-items: center;
-  gap: 4cqw;
-  height: 14cqh;
+  gap: min(5cqw, 34px);
+  height: min(12cqh, 80px);
   flex: none;
   font-weight: 720;
 }
@@ -326,11 +327,11 @@
 .roll-values span:first-child {
   transform: rotate(-5deg);
 }
-.roll-values span + span {
+.roll-values span:nth-child(2) {
   transform: rotate(5deg);
 }
 .roll-values span svg {
-  width: min(17cqw, 10.5cqh);
+  width: min(12cqw, 8cqh);
   height: auto;
   filter: drop-shadow(0 3px #8e440c24);
 }
@@ -386,9 +387,7 @@
   letter-spacing: -0.025em;
   color: #47342c;
 }
-#roll-game[data-state='end'] .roll-guide {
-  display: none;
-}
+
 .roll-field,
 .falling {
   position: absolute;
@@ -407,29 +406,29 @@
   transform: translateX(-50%);
   pointer-events: none;
 }
-.chef {
+.roll-avatar {
   display: block;
   width: 100%;
   height: auto;
   transform-origin: 50% 100%;
 }
-.chef-gaze {
+.avatar-gaze {
   transition: transform 0.1s;
 }
-.chef-squint,
-.chef-smile,
-.chewing .chef-mouth,
-.chewing .chef-gaze {
+.avatar-squint,
+.avatar-smile,
+.roll-caught .chef .avatar-mouth,
+.roll-caught .avatar-gaze {
   display: none;
 }
-.chewing :is(.chef-squint, .chef-smile) {
+.roll-caught :is(.avatar-squint, .avatar-smile) {
   display: block;
 }
-.chef-mouth {
+.avatar-mouth {
   transform-origin: 100px 139px;
   transition: transform 0.11s;
 }
-.hungry .chef-mouth {
+.roll-ready .avatar-mouth {
   transform: scale(1.34, 1.4);
 }
 #roll-game[data-state='play'] .roll-player {
@@ -440,8 +439,8 @@
 #roll-game[data-state='play'] .roll-field {
   cursor: ew-resize;
 }
-.chewing::before,
-.chewing::after {
+.roll-caught::before,
+.roll-caught::after {
   content: '';
   position: absolute;
   width: 19%;
@@ -451,7 +450,7 @@
   background: #ffed65;
   clip-path: polygon(47% 0, 62% 34%, 100% 49%, 64% 60%, 50% 100%, 38% 63%, 0% 50%, 35% 36%);
 }
-.chewing::after {
+.roll-caught::after {
   left: 94%;
   top: 24%;
 }
@@ -507,10 +506,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .chewing .chef {
+  .roll-caught .roll-avatar {
     animation: chew-sushi 0.18s ease-out;
   }
-  #roll-game:not([data-state='play']) .chef {
+  #roll-game:not([data-state='play']) .roll-player .roll-avatar {
     animation: wait-sushi 1.4s ease-in-out infinite alternate;
   }
 }
@@ -549,9 +548,6 @@
   .roll-world::before {
     height: 38%;
   }
-  .roll-guide {
-    display: none;
-  }
   .roll-panel {
     top: 15%;
     height: 57%;
@@ -573,7 +569,7 @@
 }
 @container (max-height:370px) {
   .roll-player {
-    left: 85%;
+    left: 87%;
     width: 30cqh;
   }
   .roll-panel {
@@ -602,7 +598,7 @@
   }
   [data-theme='dark'] .roll-world {
     background:
-      radial-gradient(circle at 22% 17%, #ffe1a3 0 2.5%, #ffc4922e 2.65%, transparent 10%),
+      radial-gradient(circle at var(--moon, 22% 17%), #ffe1a3 0 2.5%, #ffc4922e 2.65%, transparent 10%),
       radial-gradient(circle, #fff5cdad 1px, transparent 1.5px) 5px 8px / 83px 113px,
       radial-gradient(circle, #ffe2cc73 1px, transparent 1.5px) 28px 30px / 131px 67px,
       linear-gradient(#271224, #58203a 52%, #a45250 85%);
@@ -677,4 +673,348 @@
 }
 [data-theme] .hero .roll-play:active {
   box-shadow: 0 1px #431320;
+}
+
+/* Choose a performer. Keep the two faces visible together, even on a phone. */
+#roll-game[data-state='intro'] .roll-panel {
+  top: max(54px, 10%);
+  bottom: 5%;
+  height: auto;
+}
+#roll-game[data-state='intro'] h2 {
+  transform: rotate(-3deg);
+  margin-bottom: 2.15cqh;
+}
+.hero-picker {
+  --tile-size: min(39cqw, 29cqh, 208px);
+  display: flex;
+  gap: min(4.5cqw, 32px);
+  margin: clamp(14px, 4cqh, 30px) 0 1.1cqh;
+}
+.hero-card {
+  position: relative;
+  display: block;
+  width: var(--tile-size);
+  color: #431629;
+  background: #fff3da;
+  border-radius: 14% / 11%;
+  padding: clamp(3px, 0.75cqw, 5px);
+  transform: rotate(var(--slant));
+  --slant: -3deg;
+  box-shadow:
+    0 4px 0 2px #4e1931,
+    0 0 0 2px #4e1931,
+    0 8px 18px #3e152529;
+  transition: transform 0.18s ease-out;
+  outline-offset: 7px;
+}
+.hero-card[data-choice='kristina'] {
+  --slant: 3deg;
+}
+.hero-card[aria-pressed='true'] {
+  background: #ffe091;
+  transform: translateY(-0.8cqh) rotate(var(--slant));
+  box-shadow:
+    0 0 0 3px #781832,
+    0 0 0 6px #ffda7e,
+    0 9px 0 3px #713228,
+    0 15px 25px #48112442;
+}
+.hero-card:focus-visible {
+  outline: 4px solid #23c5d8;
+  outline-offset: 8px;
+}
+.hero-portrait {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(var(--tile-size) * 0.83);
+  border-radius: 13% 13% 6% 6% / 16% 16% 7% 7%;
+  background:
+    repeating-conic-gradient(from 6deg at 50% 70%, #fff5ce2b 0deg 12deg, transparent 12deg 24deg),
+    linear-gradient(155deg, #ff785c, #ffcb81);
+  overflow: hidden;
+}
+[data-choice='kristina'] .hero-portrait {
+  background:
+    repeating-conic-gradient(from 6deg at 50% 70%, #fff5ce2e 0deg 12deg, transparent 12deg 24deg),
+    linear-gradient(145deg, #b085f1, #ff92c1);
+}
+.hero-portrait .roll-avatar {
+  height: 96%;
+  width: auto;
+  flex: none;
+  transform-origin: 50% 100%;
+}
+.hero-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5em 0 0.24em;
+  font-size: clamp(11px, min(3.35cqw, 2.4cqh), 16px);
+  letter-spacing: -0.03em;
+}
+.hero-caption b {
+  font:
+    850 clamp(13px, min(4.65cqw, 3.55cqh), 25px)/1.15 Display,
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.hero-caption span {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  margin-top: 0.17em;
+  font-weight: 600;
+}
+.hero-caption svg {
+  width: 1.55em;
+  height: auto;
+}
+.hero-check {
+  display: none;
+  width: calc(var(--tile-size) * 0.215);
+  aspect-ratio: 1;
+  background: #731731;
+  border: 3px solid #ffdf91;
+  border-radius: 50%;
+  position: absolute;
+  right: -5%;
+  top: -5%;
+  place-items: center;
+  color: #fff9de;
+}
+.hero-check svg {
+  width: 70%;
+  height: 70%;
+}
+.hero-card[aria-pressed='true'] .hero-check {
+  display: grid;
+}
+@media (hover: hover) {
+  .hero-card:hover {
+    transform: translateY(-1.3cqh) rotate(0deg);
+  }
+}
+.roll-values span:last-child svg {
+  width: 0.95em;
+  margin-right: 0.14em;
+  color: #511c34;
+}
+#roll-game .roll-values {
+  text-shadow: 0 1px 5px #fff0d6;
+}
+[data-theme='dark'] #roll-game .roll-values {
+  text-shadow: 0 2px 6px #39152a;
+}
+#roll-game[data-state='intro'] .roll-world::before {
+  mask-image: linear-gradient(transparent 3%, #0009 52%, black);
+}
+@media (min-width: 630px), (orientation: landscape) {
+  #roll-game {
+    --moon: 9% 27%;
+  }
+}
+.roll-values span:last-child {
+  font-family: Golos, sans-serif;
+}
+.roll-switch {
+  margin-top: 1.1cqh;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: clamp(14px, 3.6cqw, 17px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#roll-game:not([data-state='intro']) .roll-guide {
+  display: none;
+}
+[data-theme='dark'] .roll-switch {
+  color: #ffedce;
+  text-shadow: 0 2px 6px #270e2b;
+}
+#roll-game .roll-start {
+  box-shadow: 0 4px #48132958;
+}
+#roll-game .roll-panel > * {
+  flex-shrink: 0;
+}
+#roll-game .roll-start:focus-visible {
+  outline-color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-card[aria-pressed='true'] .roll-avatar {
+    animation: wait-sushi 1.4s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card {
+    transition: none;
+  }
+}
+@container (max-height:575px) {
+  #roll-game[data-state='intro'] h2 {
+    font-size: min(11.9cqw, 8cqh);
+    margin-bottom: 1.85cqh;
+  }
+  .hero-picker {
+    --tile-size: min(37cqw, 26cqh);
+    margin-top: 3cqh;
+  }
+  #roll-game[data-state='intro'] .roll-guide {
+    display: none;
+  }
+  .roll-switch {
+    margin-top: 0;
+  }
+}
+@container (max-height:470px) and (min-aspect-ratio:6/5) {
+  #roll-game[data-state='intro'] .roll-panel {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    grid-template-rows: auto auto auto auto;
+    top: 50px;
+    bottom: 3%;
+    align-content: center;
+    justify-items: center;
+  }
+  .hero-picker {
+    --tile-size: 21cqw;
+    gap: 3.2cqw;
+    grid-column: 1;
+    grid-row: 1/5;
+    margin: 0;
+  }
+  .hero-caption b {
+    font-size: 3cqw;
+  }
+  .hero-caption {
+    font-size: 2.05cqw;
+  }
+  #roll-game[data-state='intro'] h2 {
+    font-size: 5.25cqw;
+    margin: 0 0 3cqh;
+  }
+  #roll-game[data-state='intro'] .roll-values {
+    gap: 1.25cqw;
+    height: 17cqh;
+  }
+  #roll-game[data-state='intro'] .roll-values span {
+    font-size: 3cqw;
+  }
+  #roll-game[data-state='intro'] .roll-values span:not(:last-child) svg {
+    width: 6.5cqw;
+  }
+  #roll-game[data-state='intro'] .roll-start {
+    font-size: min(3.2cqw, 16px);
+    padding: 0 1em;
+  }
+}
+@container (max-height:370px) {
+  .roll-switch {
+    font-size: 13px;
+    min-height: 31px;
+  }
+  .roll-help {
+    font-size: 13px;
+  }
+}
+
+/* Concert stage. The spotlights are always behind the falling notes. */
+#roll-game[data-hero='kristina'] .roll-world {
+  --concert-sky: linear-gradient(#c0b7f9, #f9c5e0 45%, #ffbfa5 82%);
+  background:
+    radial-gradient(circle, #fffbe9c2 1px, transparent 1.5px) 25px 0 / 90px 97px,
+    radial-gradient(circle, #fff0ea80 1.5px, transparent 2px) 0 25px / 141px 124px,
+    var(--concert-sky);
+}
+[data-theme='dark'] #roll-game[data-hero='kristina'] .roll-world {
+  --concert-sky: linear-gradient(#281538, #55245f 42%, #c35989 71%, #fab5ad);
+}
+#roll-game[data-hero='kristina'] .roll-world::before {
+  background-image: url(stage.svg);
+  width: max(100%, 65cqh);
+  filter: none;
+}
+[data-theme='dark'] #roll-game[data-hero='kristina'] .roll-world::before {
+  filter: brightness(0.85);
+}
+#roll-game[data-hero='kristina'] .roll-clouds {
+  display: none;
+}
+[data-hero='sasha'] .stage-lights,
+[data-state='pause'] .roll-values span:last-child {
+  display: none;
+}
+#roll-game[data-hero='kristina'] .stage-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.56;
+}
+#roll-game[data-hero='kristina'][data-state='play'] .stage-lights {
+  opacity: 1;
+}
+.stage-lights::before,
+.stage-lights::after {
+  content: '';
+  position: absolute;
+  bottom: 12%;
+  width: 40%;
+  height: 95%;
+  clip-path: polygon(0 0, 100% 0, 55% 100%, 45% 100%);
+  transform-origin: 50% 100%;
+  transform: skewX(-15deg);
+  left: -15%;
+  background: linear-gradient(transparent, #ffe5ba25 60%, #ffefbb94);
+}
+.stage-lights::after {
+  left: 75%;
+  transform: skewX(15deg);
+  background: linear-gradient(transparent, #ebe9ff2b 60%, #abe3ff8c);
+}
+[data-hero='kristina'] .roll-progress {
+  background: #ff76aa;
+}
+[data-hero='kristina'] .roll-piece:not(.gold) svg {
+  filter: drop-shadow(0 0 2px #fff4f5c2);
+}
+.roll-caught .singer .avatar-mouth,
+.roll-ready .singer .avatar-mouth {
+  transform: scale(1.07, 1.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll-player:is(.roll-ready, .roll-caught) .microphone {
+    transform: translate(-19px, -4px) rotate(-51deg);
+  }
+  .microphone {
+    transform-origin: 122px 155px;
+    transform: rotate(-37deg);
+    transition: transform 0.13s ease-out;
+  }
+  [data-hero='kristina'][data-state='play'] .stage-lights::before {
+    animation: sweep-light 3.7s ease-in-out infinite alternate;
+  }
+  [data-hero='kristina'][data-state='play'] .stage-lights::after {
+    animation: sweep-light 4s ease-in-out infinite alternate-reverse;
+    animation-delay: -2s;
+  }
+  .roll-caught .singer {
+    animation: sing-note 0.3s ease-in-out;
+  }
+}
+@keyframes sing-note {
+  44% {
+    transform: translateY(-4%) rotate(-5deg);
+  }
+}
+@keyframes sweep-light {
+  from {
+    transform: skewX(-24deg);
+  }
+  to {
+    transform: skewX(24deg);
+  }
 }

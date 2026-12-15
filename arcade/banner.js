@@ -1,4 +1,4 @@
-import { openGame } from './game.js'
+import { openGame } from './game.js?v=2'
 
 const hero = document.querySelector('#store .hero')
 const image = hero.querySelector('.food')
@@ -24,7 +24,7 @@ play.innerHTML = `<svg viewBox="0 0 42 32" fill="none" stroke="currentColor" str
 <circle cx="26" cy="16" r="2.1" fill="#fd654b" stroke-width="1.6"/>
 <circle cx="32" cy="12" r="2.1" fill="#fd654b" stroke-width="1.6"/></svg>Играть`
 hero.append(play)
-play.onclick = arm.onclick = openGame
+play.onclick = arm.onclick = () => openGame()
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 hero.addEventListener('pointermove', (event) => {
@@ -40,8 +40,10 @@ hero.addEventListener('pointerleave', () => {
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => hero.classList.toggle('roll-away', !entry.isIntersecting)).observe(hero)
 }
-if (location.hash === '#game') openGame()
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#game') openGame()
+function routeGame() {
+  const match = location.hash.match(/^#game(?:\/(sasha|kristina))?$/)
+  if (match) openGame(match[1])
   else document.querySelector('#roll-game[open]')?.close()
-})
+}
+routeGame()
+window.addEventListener('hashchange', routeGame)
